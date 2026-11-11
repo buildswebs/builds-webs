@@ -7,7 +7,7 @@ export const metadata: Metadata = {
   title: "Google Business Profile",
   description:
     "Google Business Profile setup and management for local businesses in India. Appear in map results, get calls and messages.",
-  alternates: { canonical: "https://buildswebs.com/services/google-business-profile" },
+  alternates: { canonical: "https://www.buildswebs.com/services/google-business-profile" },
 };
 
 export default function GbpPage() {

@@ -3,7 +3,7 @@ import type { Metadata } from "next";
 export const metadata: Metadata = {
   title: "Privacy Policy",
   description: "Privacy policy for BuildsWebs – how we collect, use and protect your personal data under India's DPDPA 2023.",
-  alternates: { canonical: "https://buildswebs.com/privacy" },
+  alternates: { canonical: "https://www.buildswebs.com/privacy" },
 };
 
 export default function PrivacyPage() {

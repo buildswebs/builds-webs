@@ -7,12 +7,12 @@ export const metadata: Metadata = {
   title: "Our Team | BuildsWebs Experts & Growth Strategists",
   description:
     "Meet the skilled team behind BuildsWebs: local SEO specialists, Google Ads strategists, Next.js web engineers, and WhatsApp conversion architects.",
-  alternates: { canonical: "https://buildswebs.com/about/team" },
+  alternates: { canonical: "https://www.buildswebs.com/about/team" },
   openGraph: {
     title: "Our Team | BuildsWebs",
     description:
       "A dedicated group of passionate local search specialists and web engineers committed to scaling your business.",
-    url: "https://buildswebs.com/about/team",
+    url: "https://www.buildswebs.com/about/team",
     type: "website",
   },
 };
@@ -50,7 +50,7 @@ export default function TeamPage() {
             "@context": "https://schema.org",
             "@type": "AboutPage",
             name: "Our Team - BuildsWebs",
-            url: "https://buildswebs.com/about/team",
+            url: "https://www.buildswebs.com/about/team",
             description:
               "The technical and growth marketing team driving results at BuildsWebs.",
           }),

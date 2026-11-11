@@ -7,12 +7,12 @@ export const metadata: Metadata = {
   title: "Meet Our Director | Leadership at BuildsWebs",
   description:
     "Meet the Director of BuildsWebs. Learn about our leadership philosophy, hands-on digital growth approach, and commitment to measurable results for Indian businesses.",
-  alternates: { canonical: "https://buildswebs.com/about/director" },
+  alternates: { canonical: "https://www.buildswebs.com/about/director" },
   openGraph: {
     title: "Meet Our Director | BuildsWebs",
     description:
       "Direct leadership, technical excellence, and transparent marketing for businesses across India.",
-    url: "https://buildswebs.com/about/director",
+    url: "https://www.buildswebs.com/about/director",
     type: "profile",
   },
 };
@@ -27,7 +27,7 @@ export default function DirectorPage() {
             "@context": "https://schema.org",
             "@type": "ProfilePage",
             name: "Director of BuildsWebs",
-            url: "https://buildswebs.com/about/director",
+            url: "https://www.buildswebs.com/about/director",
             mainEntity: {
               "@type": "Person",
               name: "Director, BuildsWebs",
@@ -35,7 +35,7 @@ export default function DirectorPage() {
               worksFor: {
                 "@type": "Organization",
                 name: "BuildsWebs",
-                url: "https://buildswebs.com",
+                url: "https://www.buildswebs.com",
               },
               address: {
                 "@type": "PostalAddress",

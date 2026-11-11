@@ -9,7 +9,7 @@ export const metadata: Metadata = {
   title: "Blog",
   description:
     "Practical advice on local SEO, Google Ads and digital marketing for small businesses in India – from the BuildsWebs team in Greater Noida.",
-  alternates: { canonical: "https://buildswebs.com/blog" },
+  alternates: { canonical: "https://www.buildswebs.com/blog" },
 };
 
 export const revalidate = 60;

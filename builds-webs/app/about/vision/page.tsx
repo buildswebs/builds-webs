@@ -7,12 +7,12 @@ export const metadata: Metadata = {
   title: "Our Vision | BuildsWebs",
   description:
     "Read the vision of BuildsWebs: to become India's leading digital catalyst for local business dominance, modern search integration, and customer acquisition.",
-  alternates: { canonical: "https://buildswebs.com/about/vision" },
+  alternates: { canonical: "https://www.buildswebs.com/about/vision" },
   openGraph: {
     title: "Our Vision | BuildsWebs Digital Growth Agency",
     description:
       "Empowering local businesses across Indian cities to become the #1 trusted choice in their communities through digital excellence.",
-    url: "https://buildswebs.com/about/vision",
+    url: "https://www.buildswebs.com/about/vision",
     type: "website",
   },
 };
@@ -27,7 +27,7 @@ export default function VisionPage() {
             "@context": "https://schema.org",
             "@type": "AboutPage",
             name: "Our Vision - BuildsWebs",
-            url: "https://buildswebs.com/about/vision",
+            url: "https://www.buildswebs.com/about/vision",
             description:
               "The strategic vision of BuildsWebs: leading localized digital transformation for Indian enterprises.",
           }),

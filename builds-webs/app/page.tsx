@@ -7,10 +7,10 @@ import styles from "./page.module.css";
 
 export const metadata: Metadata = {
   title:
-    "BuildsWebs | Local SEO, Google Ads and Websites for Local Businesses in India",
+    "BuildsWebs | Local SEO, Web Development & Custom Software Services India",
   description:
-    "BuildsWebs is a digital growth agency in Greater Noida. We help local businesses across India appear first when nearby customers search. Ask for a free audit.",
-  alternates: { canonical: "https://buildswebs.com/" },
+    "BuildsWebs is a digital growth and software engineering agency in Greater Noida. We help Indian businesses scale with local SEO, Google Ads, high-performance websites, and bespoke custom software engineering.",
+  alternates: { canonical: "https://www.buildswebs.com/" },
 };
 
 export default function HomePage() {
@@ -85,8 +85,8 @@ export default function HomePage() {
               },
               {
                 href: "/services/custom-software",
-                label: "Custom software",
-                desc: "Admin panels, APIs, dashboards and internal tools built around how you work.",
+                label: "Custom software engineering",
+                desc: "Full-stack web applications, bespoke SaaS platforms, internal operations portals, and API architecture tailored to your business.",
               },
             ].map((svc) => (
               <div className="item" key={svc.href}>

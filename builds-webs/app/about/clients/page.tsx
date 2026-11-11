@@ -7,12 +7,12 @@ export const metadata: Metadata = {
   title: "Our Clients | Businesses Powered by BuildsWebs",
   description:
     "Discover the diverse industries and local businesses BuildsWebs partners with across India: clinics, retail stores, coaching institutes, and professional services.",
-  alternates: { canonical: "https://buildswebs.com/about/clients" },
+  alternates: { canonical: "https://www.buildswebs.com/about/clients" },
   openGraph: {
     title: "Our Clients | BuildsWebs",
     description:
       "Explore how BuildsWebs partners with ambitious local businesses across India to drive qualified customer enquiries.",
-    url: "https://buildswebs.com/about/clients",
+    url: "https://www.buildswebs.com/about/clients",
     type: "website",
   },
 };
@@ -60,7 +60,7 @@ export default function ClientsPage() {
             "@context": "https://schema.org",
             "@type": "AboutPage",
             name: "Our Clients - BuildsWebs",
-            url: "https://buildswebs.com/about/clients",
+            url: "https://www.buildswebs.com/about/clients",
             description:
               "The industries and local enterprises partnering with BuildsWebs for digital growth.",
           }),

@@ -7,12 +7,12 @@ export const metadata: Metadata = {
   title: "Client Testimonials & Reviews | BuildsWebs",
   description:
     "Read genuine reviews and testimonials from business owners across India who rely on BuildsWebs for local SEO, Google Ads, and website growth.",
-  alternates: { canonical: "https://buildswebs.com/about/testimonials" },
+  alternates: { canonical: "https://www.buildswebs.com/about/testimonials" },
   openGraph: {
     title: "Client Testimonials & Feedback | BuildsWebs",
     description:
       "Hear directly from clinic founders, retail directors, and service entrepreneurs partnering with BuildsWebs.",
-    url: "https://buildswebs.com/about/testimonials",
+    url: "https://www.buildswebs.com/about/testimonials",
     type: "website",
   },
 };
@@ -51,7 +51,7 @@ export default function TestimonialsPage() {
             "@context": "https://schema.org",
             "@type": "AboutPage",
             name: "Testimonials - BuildsWebs",
-            url: "https://buildswebs.com/about/testimonials",
+            url: "https://www.buildswebs.com/about/testimonials",
             description:
               "Client reviews and testimonials for BuildsWebs digital growth agency.",
           }),

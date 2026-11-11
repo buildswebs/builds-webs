@@ -7,12 +7,12 @@ export const metadata: Metadata = {
   title: "About Us | Digital Growth & Local SEO Agency in India",
   description:
     "Learn about BuildsWebs — a performance-driven digital growth agency in Greater Noida. We help local businesses, clinics, and shops rank first on Google across India.",
-  alternates: { canonical: "https://buildswebs.com/about" },
+  alternates: { canonical: "https://www.buildswebs.com/about" },
   openGraph: {
     title: "About BuildsWebs | Local SEO & Digital Growth Agency",
     description:
       "We help local businesses across India dominate search results, get verified enquiries, and grow sustainably.",
-    url: "https://buildswebs.com/about",
+    url: "https://www.buildswebs.com/about",
     type: "website",
   },
 };
@@ -75,14 +75,14 @@ export default function AboutPage() {
             "@context": "https://schema.org",
             "@type": "AboutPage",
             name: "About BuildsWebs",
-            url: "https://buildswebs.com/about",
+            url: "https://www.buildswebs.com/about",
             description:
               "BuildsWebs is a digital growth agency based in Greater Noida, Uttar Pradesh, helping local businesses across India get found on Google.",
             publisher: {
               "@type": "Organization",
               name: "BuildsWebs",
-              url: "https://buildswebs.com",
-              logo: "https://buildswebs.com/logo.png",
+              url: "https://www.buildswebs.com",
+              logo: "https://www.buildswebs.com/logo.png",
               address: {
                 "@type": "PostalAddress",
                 addressLocality: "Greater Noida",

@@ -7,7 +7,7 @@ export const metadata: Metadata = {
   title: "Google Ads",
   description:
     "Google Ads management for local businesses in India. Search campaigns aimed at calls and messages, with a monthly budget cap you control.",
-  alternates: { canonical: "https://buildswebs.com/services/google-ads" },
+  alternates: { canonical: "https://www.buildswebs.com/services/google-ads" },
 };
 
 export default function GoogleAdsPage() {

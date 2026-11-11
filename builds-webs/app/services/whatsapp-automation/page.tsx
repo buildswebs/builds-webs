@@ -7,7 +7,7 @@ export const metadata: Metadata = {
   title: "WhatsApp Automation",
   description:
     "WhatsApp automation for local businesses in India. Set up quick replies, lead capture and follow-up so no enquiry goes unanswered.",
-  alternates: { canonical: "https://buildswebs.com/services/whatsapp-automation" },
+  alternates: { canonical: "https://www.buildswebs.com/services/whatsapp-automation" },
 };
 
 export default function WhatsappPage() {

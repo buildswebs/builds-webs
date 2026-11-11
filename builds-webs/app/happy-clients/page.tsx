@@ -6,7 +6,7 @@ export const metadata: Metadata = {
   title: "Happy Clients",
   description:
     "Real feedback from real BuildsWebs clients — named, with their business and a link you can verify.",
-  alternates: { canonical: "https://buildswebs.com/happy-clients" },
+  alternates: { canonical: "https://www.buildswebs.com/happy-clients" },
   robots: { index: false }, // Enable once real client stories are added
 };
 

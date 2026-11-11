@@ -9,12 +9,12 @@ export const metadata: Metadata = {
   title: "Articles & Knowledge Hub | BuildsWebs",
   description:
     "Explore in-depth articles, actionable guides, and digital marketing insights written by the BuildsWebs team for local business owners in India.",
-  alternates: { canonical: "https://buildswebs.com/about/articles" },
+  alternates: { canonical: "https://www.buildswebs.com/about/articles" },
   openGraph: {
     title: "Articles & Growth Insights | BuildsWebs",
     description:
       "Actionable strategies on local SEO, Google Ads, and website conversions for ambitious Indian MSMEs.",
-    url: "https://buildswebs.com/about/articles",
+    url: "https://www.buildswebs.com/about/articles",
     type: "website",
   },
 };
@@ -70,7 +70,7 @@ export default async function ArticlesPage() {
             "@context": "https://schema.org",
             "@type": "CollectionPage",
             name: "BuildsWebs Articles & Insights",
-            url: "https://buildswebs.com/about/articles",
+            url: "https://www.buildswebs.com/about/articles",
             description:
               "Educational articles and digital marketing guides published by BuildsWebs.",
           }),

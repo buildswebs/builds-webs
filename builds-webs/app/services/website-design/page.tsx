@@ -7,7 +7,7 @@ export const metadata: Metadata = {
   title: "Website Design",
   description:
     "Fast, mobile-first website design for local businesses in India. Designed to turn visitors into calls and messages.",
-  alternates: { canonical: "https://buildswebs.com/services/website-design" },
+  alternates: { canonical: "https://www.buildswebs.com/services/website-design" },
 };
 
 export default function WebsiteDesignPage() {

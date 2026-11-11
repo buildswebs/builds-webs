@@ -3,7 +3,7 @@ import "./globals.css";
 import SiteShell from "@/components/SiteShell";
 
 export const metadata: Metadata = {
-  metadataBase: new URL("https://buildswebs.com"),
+  metadataBase: new URL("https://www.buildswebs.com"),
   title: {
     default:
       "BuildsWebs | Local SEO, Google Ads and Websites for Local Businesses in India",
@@ -15,11 +15,11 @@ export const metadata: Metadata = {
     title: "BuildsWebs | Digital growth agency",
     description:
       "We help local businesses across India get found on Google and turn searches into enquiries.",
-    url: "https://buildswebs.com/",
+    url: "https://www.buildswebs.com/",
     type: "website",
   },
   alternates: {
-    canonical: "https://buildswebs.com/",
+    canonical: "https://www.buildswebs.com/",
   },
   icons: {
     icon: "/favicon.png",
@@ -47,17 +47,80 @@ export default function RootLayout({
           dangerouslySetInnerHTML={{
             __html: JSON.stringify({
               "@context": "https://schema.org",
-              "@type": "ProfessionalService",
-              name: "BuildsWebs",
-              url: "https://buildswebs.com/",
-              telephone: "+91-8287593102",
-              areaServed: "IN",
-              address: {
-                "@type": "PostalAddress",
-                addressLocality: "Greater Noida",
-                addressRegion: "Uttar Pradesh",
-                addressCountry: "IN",
-              },
+              "@graph": [
+                {
+                  "@type": "Organization",
+                  "@id": "https://www.buildswebs.com/#organization",
+                  name: "BuildsWebs",
+                  url: "https://www.buildswebs.com/",
+                  logo: "https://www.buildswebs.com/logo.png",
+                  telephone: "+91-8287593102",
+                  email: "buildswebssolutions@gmail.com",
+                  sameAs: [
+                    "https://www.linkedin.com/company/buildswebs",
+                    "https://github.com/buildswebs"
+                  ]
+                },
+                {
+                  "@type": "ProfessionalService",
+                  "@id": "https://www.buildswebs.com/#localbusiness",
+                  name: "BuildsWebs",
+                  url: "https://www.buildswebs.com/",
+                  telephone: "+91-8287593102",
+                  priceRange: "₹₹",
+                  image: "https://www.buildswebs.com/logo.png",
+                  areaServed: [
+                    { "@type": "City", name: "Greater Noida" },
+                    { "@type": "City", name: "Noida" },
+                    { "@type": "AdministrativeArea", name: "Delhi NCR" },
+                    { "@type": "Country", name: "IN" }
+                  ],
+                  address: {
+                    "@type": "PostalAddress",
+                    addressLocality: "Greater Noida",
+                    addressRegion: "Uttar Pradesh",
+                    addressCountry: "IN",
+                  },
+                  hasOfferCatalog: {
+                    "@type": "OfferCatalog",
+                    name: "Digital Growth & Engineering Services",
+                    itemListElement: [
+                      {
+                        "@type": "Offer",
+                        itemOffered: {
+                          "@type": "Service",
+                          name: "Custom Software Engineering Services",
+                          url: "https://www.buildswebs.com/services/custom-software"
+                        }
+                      },
+                      {
+                        "@type": "Offer",
+                        itemOffered: {
+                          "@type": "Service",
+                          name: "Local SEO & Google Business Profile Optimization",
+                          url: "https://www.buildswebs.com/services/local-seo"
+                        }
+                      },
+                      {
+                        "@type": "Offer",
+                        itemOffered: {
+                          "@type": "Service",
+                          name: "High-Performance Website Development",
+                          url: "https://www.buildswebs.com/services/website-design"
+                        }
+                      },
+                      {
+                        "@type": "Offer",
+                        itemOffered: {
+                          "@type": "Service",
+                          name: "Google Ads Management",
+                          url: "https://www.buildswebs.com/services/google-ads"
+                        }
+                      }
+                    ]
+                  }
+                }
+              ]
             }),
           }}
         />

@@ -6,7 +6,7 @@ export const metadata: Metadata = {
   title: "Services",
   description:
     "BuildsWebs offers local SEO, Google Business Profile, Google Ads, website design, WhatsApp automation, e-commerce and custom software for Indian businesses.",
-  alternates: { canonical: "https://buildswebs.com/services" },
+  alternates: { canonical: "https://www.buildswebs.com/services" },
 };
 
 const services = [

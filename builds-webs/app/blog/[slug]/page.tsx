@@ -86,12 +86,12 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
     description: metaDescription,
     keywords,
     alternates: {
-      canonical: `https://buildswebs.com/blog/${slug}`,
+      canonical: `https://www.buildswebs.com/blog/${slug}`,
     },
     openGraph: {
       title: `${metaTitle} | BuildsWebs`,
       description: metaDescription,
-      url: `https://buildswebs.com/blog/${slug}`,
+      url: `https://www.buildswebs.com/blog/${slug}`,
       type: "article",
       publishedTime: post.publishedAt,
       images: ogImages,
@@ -127,7 +127,7 @@ export default async function BlogPostPage({ params }: Props) {
             description,
             keywords: post.seoKeywords?.join(", "),
             datePublished: post.publishedAt,
-            url: `https://buildswebs.com/blog/${slug}`,
+            url: `https://www.buildswebs.com/blog/${slug}`,
             image: postImageUrl || undefined,
             author: {
               "@type": "Person",
@@ -136,7 +136,7 @@ export default async function BlogPostPage({ params }: Props) {
             publisher: {
               "@type": "Organization",
               name: "BuildsWebs",
-              url: "https://buildswebs.com",
+              url: "https://www.buildswebs.com",
             },
           }),
         }}

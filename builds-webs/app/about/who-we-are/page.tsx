@@ -7,12 +7,12 @@ export const metadata: Metadata = {
   title: "Who We Are | BuildsWebs Digital Growth Agency",
   description:
     "Discover BuildsWebs: our story, core values, and how we help local business owners across India dominate Google search results and grow profitably.",
-  alternates: { canonical: "https://buildswebs.com/about/who-we-are" },
+  alternates: { canonical: "https://www.buildswebs.com/about/who-we-are" },
   openGraph: {
     title: "Who We Are | BuildsWebs",
     description:
       "A specialized digital growth agency based in Greater Noida helping Indian businesses turn searches into paying customers.",
-    url: "https://buildswebs.com/about/who-we-are",
+    url: "https://www.buildswebs.com/about/who-we-are",
     type: "website",
   },
 };
@@ -27,7 +27,7 @@ export default function WhoWeArePage() {
             "@context": "https://schema.org",
             "@type": "AboutPage",
             name: "Who We Are - BuildsWebs",
-            url: "https://buildswebs.com/about/who-we-are",
+            url: "https://www.buildswebs.com/about/who-we-are",
             description:
               "BuildsWebs is a digital growth agency helping local service businesses, clinics, and retailers across India get found on Google.",
           }),

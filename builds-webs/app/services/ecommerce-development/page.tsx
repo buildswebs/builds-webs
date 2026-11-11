@@ -7,7 +7,7 @@ export const metadata: Metadata = {
   title: "E-commerce Development",
   description:
     "E-commerce websites built for Indian customers. Online stores with Razorpay, UPI, GST-ready invoices and order management.",
-  alternates: { canonical: "https://buildswebs.com/services/ecommerce-development" },
+  alternates: { canonical: "https://www.buildswebs.com/services/ecommerce-development" },
 };
 
 export default function EcommercePage() {

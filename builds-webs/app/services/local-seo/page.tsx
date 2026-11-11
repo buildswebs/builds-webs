@@ -7,7 +7,7 @@ export const metadata: Metadata = {
   title: "Local SEO",
   description:
     "Local SEO for businesses that customers search for by area. We help you show up in Google's local results in any city in India.",
-  alternates: { canonical: "https://buildswebs.com/services/local-seo" },
+  alternates: { canonical: "https://www.buildswebs.com/services/local-seo" },
 };
 
 export default function LocalSeoPage() {

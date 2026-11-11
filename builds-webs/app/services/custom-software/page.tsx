@@ -5,15 +5,15 @@ import ServiceLinks from "@/components/ServiceLinks";
 import styles from "./page.module.css";
 
 export const metadata: Metadata = {
-  title: "Custom Software Engineering | Enterprise Web Apps & Internal Tools",
+  title: "Custom Software Engineering Services India | Bespoke Web Systems",
   description:
-    "Bespoke software engineering built for your operations. Full-stack web apps, cloud-native SaaS, internal operations portals, REST/GraphQL APIs, and AI workflow automation.",
-  alternates: { canonical: "https://buildswebs.com/services/custom-software" },
+    "Engineering robust custom software engineering services in India: bespoke full-stack web applications, microservices, cloud SaaS, admin portals, and workflow automation.",
+  alternates: { canonical: "https://www.buildswebs.com/services/custom-software" },
   openGraph: {
-    title: "Custom Software Engineering Solutions | BuildsWebs",
+    title: "Custom Software Engineering Services in India | BuildsWebs",
     description:
-      "Enterprise-grade web apps, cloud-native SaaS platforms, operations portals, and intelligent workflow automation built for Indian businesses.",
-    url: "https://buildswebs.com/services/custom-software",
+      "Enterprise-grade custom software engineering services, web software architecture, internal portals, and bespoke SaaS platforms built for ambitious businesses in India.",
+    url: "https://www.buildswebs.com/services/custom-software",
     type: "website",
   },
 };
@@ -84,9 +84,137 @@ const SOFTWARE_SOLUTIONS = [
   },
 ];
 
+const INDUSTRIES_SERVED = [
+  {
+    sector: "Healthcare & Multi-Speciality Clinics",
+    challenge: "Scattered patient files, delayed doctor scheduling, and manual WhatsApp follow-ups.",
+    solution: "HIPAA-conscious appointment booking portals, automated test result alerts, and doctor consult management.",
+    useCases: "Patient Portals · Doctor Booking Systems · Lab Report Distribution",
+  },
+  {
+    sector: "Retail, D2C & Regional Distribution",
+    challenge: "Managing offline inventory across multiple warehouses while selling online with razor-thin margins.",
+    solution: "Bespoke inventory sync middleware, B2B wholesale reorder portals, and custom ERP integration.",
+    useCases: "Wholesale Ordering Portals · Real-Time Stock Sync · Multi-Warehouse Hub",
+  },
+  {
+    sector: "Education & Coaching Academies",
+    challenge: "Tracking student admission pipelines, attendance, and fee collection across branches.",
+    solution: "Custom student lifecycle portals, automated fee payment links via UPI, and WhatsApp batch notifications.",
+    useCases: "Student Portals · Automated Fee Collections · Batch Scheduling Tools",
+  },
+  {
+    sector: "Real Estate & Home Infrastructure",
+    challenge: "Handling confidential high-value customer inquiries without broker lead leaks.",
+    solution: "Internal CRM pipelines with automated round-robin sales assignment, site visit schedulers, and unit booking managers.",
+    useCases: "Lead Isolation CRMs · Site Visit Schedulers · Inventory Tracking",
+  },
+];
+
+const ARCHITECTURE_PILLARS = [
+  {
+    num: "Pillar 01",
+    title: "Domain-Driven Database Modeling",
+    desc: "We architect relational and NoSQL data schemas (PostgreSQL, Redis) that prevent future refactoring bottlenecks and scale past millions of records.",
+  },
+  {
+    num: "Pillar 02",
+    title: "Type-Safe Full-Stack Codebases",
+    desc: "Strict TypeScript across both front-end and back-end eliminates runtime crashes, reduces regression bugs, and accelerates feature velocity.",
+  },
+  {
+    num: "Pillar 03",
+    title: "Zero-Trust Security & OWASP Rigor",
+    desc: "State-of-the-art authentication (OAuth 2.0, JWT, MFA), granular RBAC permissions, and encrypted environment storage built into the core.",
+  },
+  {
+    num: "Pillar 04",
+    title: "Complete Intellectual Property Ownership",
+    desc: "You own 100% of the repository, documentation, database schemas, and infrastructure credentials. Zero vendor lock-in.",
+  },
+];
+
 export default function CustomSoftwarePage() {
+  const jsonLd = {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "Service",
+        "@id": "https://www.buildswebs.com/services/custom-software#service",
+        name: "Custom Software Engineering Services",
+        serviceType: "Software Engineering & Web Application Development",
+        provider: {
+          "@type": "Organization",
+          name: "BuildsWebs",
+          url: "https://www.buildswebs.com/",
+        },
+        areaServed: {
+          "@type": "Country",
+          name: "India",
+        },
+        description:
+          "Enterprise custom software engineering services in India: full-stack web application development, microservices backend architecture, cloud-native SaaS, internal tools, and automation.",
+        hasOfferCatalog: {
+          "@type": "OfferCatalog",
+          name: "Custom Software Solutions",
+          itemListElement: SOFTWARE_SOLUTIONS.map((s, idx) => ({
+            "@type": "Offer",
+            itemOffered: {
+              "@type": "Service",
+              name: s.name,
+              description: s.desc,
+            },
+            position: idx + 1,
+          })),
+        },
+      },
+      {
+        "@type": "FAQPage",
+        mainEntity: [
+          {
+            "@type": "Question",
+            name: "How much do custom software engineering services cost in India?",
+            acceptedAnswer: {
+              "@type": "Answer",
+              text: "Pricing for custom software depends on architecture, integrations, and feature scope. At BuildsWebs, we provide transparent milestone pricing with an initial roadmap consultation, and we can deliver a focused first version (MVP) before expanding.",
+            },
+          },
+          {
+            "@type": "Question",
+            name: "Who owns the code and intellectual property for custom software?",
+            acceptedAnswer: {
+              "@type": "Answer",
+              text: "You retain 100% intellectual property (IP) and full source code ownership upon project completion. There are zero licensing fees or vendor lock-in.",
+            },
+          },
+          {
+            "@type": "Question",
+            name: "Can you modernize or re-engineer existing legacy software?",
+            acceptedAnswer: {
+              "@type": "Answer",
+              text: "Yes. We perform architectural audits on existing legacy platforms to identify database bottlenecks, security holes, and outdated dependencies, providing a step-by-step migration plan to modern full-stack architectures like Next.js and Node.js.",
+            },
+          },
+          {
+            "@type": "Question",
+            name: "What technologies and stacks do your software engineers use?",
+            acceptedAnswer: {
+              "@type": "Answer",
+              text: "Our engineers build with modern, high-performance tech stacks including Next.js, React, TypeScript, Node.js, Python, PostgreSQL, Redis, Docker, and AWS cloud services.",
+            },
+          },
+        ],
+      },
+    ],
+  };
+
   return (
     <main className="sp">
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }}
+      />
+
       {/* ── Page Hero ── */}
       <div className="sp-hero">
         <div className="wrap">
@@ -97,23 +225,23 @@ export default function CustomSoftwarePage() {
               { label: "Custom software" },
             ]}
           />
-          <h1>Custom software built around how you work</h1>
+          <h1>Custom Software Engineering Services Built for Scalable Growth</h1>
           <p className="lead">
-            When off-the-shelf software falls short, we engineer tailor-made digital
-            platforms: full-stack web apps, cloud-native tools, operations
-            dashboards, and automated workflow pipelines.
+            When standard SaaS and off-the-shelf templates cannot keep up with your
+            business, we engineer custom software systems: full-stack web applications,
+            cloud-native SaaS platforms, operational portals, and high-throughput APIs.
           </p>
           <div className="actions">
             <a
               className="btn"
-              href="https://wa.me/918287593102?text=Hi%2C%20I%20would%20like%20to%20know%20more%20about%20Custom%20software%20for%20my%20business."
+              href="https://wa.me/918287593102?text=Hi%2C%20I%20would%20like%20to%20discuss%20custom%20software%20engineering%20services%20for%20my%20business."
               target="_blank"
               rel="noopener noreferrer"
             >
               Discuss Your Software Project on WhatsApp
             </a>
             <a className="btn alt" href="/services">
-              See all services
+              Explore all services
             </a>
           </div>
         </div>
@@ -122,10 +250,11 @@ export default function CustomSoftwarePage() {
       {/* ── 9 Applications We Engineer ── */}
       <section>
         <div className="wrap">
-          <h2>Software Applications & Systems We Engineer</h2>
+          <h2>Custom Software Engineering Solutions We Build</h2>
           <p className="intro">
             From modern cloud SaaS products to mission-critical internal portals,
-            here are the specialized software solutions we design, build, and scale:
+            here are the specialized software solutions we design, build, and scale
+            for businesses in India:
           </p>
 
           <div className={styles.appsGrid}>
@@ -149,42 +278,76 @@ export default function CustomSoftwarePage() {
         </div>
       </section>
 
-      {/* ── Who this is for ── */}
+      {/* ── Architecture Pillars ── */}
       <section>
         <div className="wrap">
-          <h2>Who this is for</h2>
+          <h2>Our Core Software Architecture Principles</h2>
           <p className="intro">
-            Founders, directors, and operational teams dealing with slow spreadsheets,
-            disconnected systems, or scaling challenges that standard SaaS cannot solve.
+            We don&apos;t just write code; we design resilient systems engineered for
+            long-term stability, speed, and clear ownership.
           </p>
+
+          <div className={styles.pillarsGrid}>
+            {ARCHITECTURE_PILLARS.map((p) => (
+              <div className={styles.pillarCard} key={p.num}>
+                <div className={styles.pillarNum}>{p.num}</div>
+                <h3>{p.title}</h3>
+                <p>{p.desc}</p>
+              </div>
+            ))}
+          </div>
+        </div>
+      </section>
+
+      {/* ── Industries & Business Workflows ── */}
+      <section>
+        <div className="wrap">
+          <h2>Industry Workflows & Business Systems We Build For</h2>
+          <p className="intro">
+            Custom software pays for itself when it automates your most complex,
+            time-consuming operational bottlenecks.
+          </p>
+
+          <div className={styles.industryGrid}>
+            {INDUSTRIES_SERVED.map((item) => (
+              <div className={styles.industryCard} key={item.sector}>
+                <h3>{item.sector}</h3>
+                <p><strong>The Bottleneck:</strong> {item.challenge}</p>
+                <p><strong>The Solution:</strong> {item.solution}</p>
+                <div className={styles.industryUseCases}>
+                  {item.useCases}
+                </div>
+              </div>
+            ))}
+          </div>
         </div>
       </section>
 
       {/* ── Engineering Approach ── */}
       <section>
         <div className="wrap">
-          <h2>What is included in every build</h2>
+          <h2>What is included in every engineering engagement</h2>
           <div className="list">
             {[
               {
-                title: "Requirements Architecture",
-                desc: "We map out database schemas, user roles, edge cases, and sprint milestones before writing a line of code.",
+                title: "Requirements Architecture & Scope Mapping",
+                desc: "We document database schemas, user roles, business logic edge cases, and sprint milestones before writing a line of code.",
               },
               {
-                title: "Scalable Full-Stack Development",
-                desc: "Clean, maintainable codebases built with modern stacks (Next.js, Node.js, PostgreSQL) designed for high concurrency.",
+                title: "Scalable Full-Stack Web Development",
+                desc: "Clean, maintainable codebases built with modern stacks (Next.js, Node.js, TypeScript, PostgreSQL) designed for high concurrency.",
               },
               {
                 title: "API Gateways & Payment Integrations",
-                desc: "Flawless connections to payment systems (Razorpay, Stripe), WhatsApp Cloud API, CRMs, and accounting software.",
+                desc: "Flawless connections to payment systems (Razorpay, Stripe, UPI), WhatsApp Cloud API, CRMs, and accounting software.",
               },
               {
                 title: "Cloud Deployment & Hardened Security",
-                desc: "Automated CI/CD pipelines, SSL encryption, daily automated backups, and scalable cloud hosting configurations.",
+                desc: "Automated CI/CD pipelines, SSL encryption, daily automated backups, and scalable cloud hosting configurations on AWS or Vercel.",
               },
               {
                 title: "Ongoing Maintenance & Feature Roadmap",
-                desc: "Post-launch monitoring, performance tuning, and continuous enhancements as your business grows.",
+                desc: "Post-launch monitoring, performance tuning, and continuous enhancements as your business processes expand.",
               },
             ].map((i) => (
               <div className="item" key={i.title}>
@@ -199,37 +362,36 @@ export default function CustomSoftwarePage() {
       {/* ── FAQ ── */}
       <section>
         <div className="wrap">
-          <h2>Frequently asked questions</h2>
+          <h2>Frequently asked questions about custom software</h2>
           <div className="list">
             <details>
-              <summary>How much does custom software development cost?</summary>
+              <summary>How much do custom software engineering services cost in India?</summary>
               <p>
-                Pricing depends on features, complexity, and integrations. We provide a
-                detailed scope of work with transparent milestone pricing after an initial
-                consultation, and we can start with an MVP (Minimum Viable Product).
+                Pricing for custom software depends on architecture, integrations, and feature scope. At BuildsWebs, we provide transparent milestone pricing with an initial roadmap consultation, and we can deliver a focused first version (MVP) before expanding.
               </p>
             </details>
             <details>
               <summary>Who owns the intellectual property and code?</summary>
               <p>
-                You have 100% full intellectual property (IP) ownership of your custom code
-                and data upon completion, as defined in our mutual agreement.
+                You retain 100% intellectual property (IP) and full source code ownership upon project completion. There are zero licensing fees or vendor lock-in.
               </p>
             </details>
             <details>
               <summary>Can you modernize or rebuild software we already have?</summary>
               <p>
-                Yes. We perform a thorough technical audit of your existing codebase,
-                architecture, and database to recommend either strategic refactoring or a
-                clean, modernized rewrite.
+                Yes. We perform architectural audits on existing legacy platforms to identify database bottlenecks, security holes, and outdated dependencies, providing a step-by-step migration plan to modern full-stack architectures.
               </p>
             </details>
             <details>
               <summary>How do you handle data security and backups?</summary>
               <p>
-                We implement role-based access control (RBAC), database encryption at rest
-                and in transit, automated daily backups, and strict security headers adhering
-                to industry standard OWASP practices.
+                We implement role-based access control (RBAC), database encryption at rest and in transit, automated daily backups, and strict security headers adhering to industry standard OWASP practices.
+              </p>
+            </details>
+            <details>
+              <summary>What technologies and stacks do your software engineers use?</summary>
+              <p>
+                Our engineers build with modern, high-performance tech stacks including Next.js, React, TypeScript, Node.js, Python, PostgreSQL, Redis, Docker, and AWS cloud services.
               </p>
             </details>
           </div>

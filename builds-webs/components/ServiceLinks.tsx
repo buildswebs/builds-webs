@@ -7,7 +7,7 @@ const ALL_SERVICES = [
   { href: "/services/whatsapp-automation", label: "WhatsApp automation" },
   { href: "/services/website-design", label: "Website design" },
   { href: "/services/ecommerce-development", label: "E-commerce development" },
-  { href: "/services/custom-software", label: "Custom software" },
+  { href: "/services/custom-software", label: "Custom software engineering" },
 ];
 
 interface Props {

@@ -3,7 +3,7 @@ import { sanityFetch } from "@/sanity/lib/client";
 import { POST_SLUGS_QUERY } from "@/sanity/lib/queries";
 
 export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
-  const base = "https://buildswebs.com";
+  const base = "https://www.buildswebs.com";
   const now = new Date();
 
   const staticRoutes: MetadataRoute.Sitemap = [

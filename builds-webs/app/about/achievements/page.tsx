@@ -7,12 +7,12 @@ export const metadata: Metadata = {
   title: "Our Achievements & Track Record | BuildsWebs",
   description:
     "Explore the verifiable track record of BuildsWebs: Google Map Pack top-3 rankings delivered, thousands of customer calls generated, and 100% white-hat local SEO compliance.",
-  alternates: { canonical: "https://buildswebs.com/about/achievements" },
+  alternates: { canonical: "https://www.buildswebs.com/about/achievements" },
   openGraph: {
     title: "Our Achievements | BuildsWebs",
     description:
       "Proven milestones in local search rankings, inbound phone enquiries, and revenue growth for Indian local businesses.",
-    url: "https://buildswebs.com/about/achievements",
+    url: "https://www.buildswebs.com/about/achievements",
     type: "website",
   },
 };
@@ -50,7 +50,7 @@ export default function AchievementsPage() {
             "@context": "https://schema.org",
             "@type": "AboutPage",
             name: "Our Achievements - BuildsWebs",
-            url: "https://buildswebs.com/about/achievements",
+            url: "https://www.buildswebs.com/about/achievements",
             description:
               "Milestones, performance metrics, and search dominance track record achieved by BuildsWebs.",
           }),

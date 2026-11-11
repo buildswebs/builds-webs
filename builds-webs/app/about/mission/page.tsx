@@ -7,12 +7,12 @@ export const metadata: Metadata = {
   title: "Our Mission | BuildsWebs",
   description:
     "Discover the mission driving BuildsWebs: empowering Indian local businesses and MSMEs with high-impact search rankings, transparent systems, and sustainable customer growth.",
-  alternates: { canonical: "https://buildswebs.com/about/mission" },
+  alternates: { canonical: "https://www.buildswebs.com/about/mission" },
   openGraph: {
     title: "Our Mission | BuildsWebs Digital Growth Agency",
     description:
       "To help every honest local business in India get found on Google, win local trust, and thrive without breaking the bank.",
-    url: "https://buildswebs.com/about/mission",
+    url: "https://www.buildswebs.com/about/mission",
     type: "website",
   },
 };
@@ -27,7 +27,7 @@ export default function MissionPage() {
             "@context": "https://schema.org",
             "@type": "AboutPage",
             name: "Our Mission - BuildsWebs",
-            url: "https://buildswebs.com/about/mission",
+            url: "https://www.buildswebs.com/about/mission",
             description:
               "The core mission of BuildsWebs: providing transparent, high-ROI local digital marketing for Indian businesses.",
           }),
