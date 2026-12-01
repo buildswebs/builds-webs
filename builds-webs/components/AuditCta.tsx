@@ -16,15 +16,17 @@ export default function AuditCta({
   return (
     <section className={styles.section}>
       <div className="wrap">
-        <h2>{heading}</h2>
-        <p className="intro">{body}</p>
-        <div className={styles.actions}>
-          <a className="btn" href={WA_URL} target="_blank" rel="noopener">
-            Message us on WhatsApp
-          </a>
-          <a className="btn alt" href={TEL_URL}>
-            Call +91 82875 93102
-          </a>
+        <div className={styles.card}>
+          <h2>{heading}</h2>
+          <p className="intro">{body}</p>
+          <div className={styles.actions}>
+            <a className="btn" href={WA_URL} target="_blank" rel="noopener">
+              Get a free audit
+            </a>
+            <a className="btn alt" href={TEL_URL}>
+              Call +91 82875 93102
+            </a>
+          </div>
         </div>
       </div>
     </section>

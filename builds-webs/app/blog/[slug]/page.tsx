@@ -155,15 +155,18 @@ export default async function BlogPostPage({ params }: Props) {
             style={{
               display: "flex",
               gap: "10px",
-              fontSize: "14px",
-              color: "var(--soft)",
-              marginBottom: "12px",
+              fontSize: "13.5px",
+              fontWeight: 700,
+              color: "var(--primary)",
+              marginBottom: "14px",
+              textTransform: "uppercase",
+              letterSpacing: "0.04em",
             }}
           >
             {post.category && <span>{post.category}</span>}
             {post.category && post.publishedAt && <span>·</span>}
             {post.publishedAt && (
-              <time dateTime={post.publishedAt}>
+              <time dateTime={post.publishedAt} style={{ color: "var(--muted-foreground)", fontWeight: 500 }}>
                 {new Date(post.publishedAt).toLocaleDateString("en-IN", {
                   year: "numeric",
                   month: "long",
@@ -176,14 +179,14 @@ export default async function BlogPostPage({ params }: Props) {
           {post.excerpt && <p className="lead">{post.excerpt}</p>}
 
           {post.author?.name && (
-            <p style={{ marginTop: "16px", fontSize: "14px", color: "var(--soft)" }}>
-              By <strong style={{ color: "var(--text)" }}>{post.author.name}</strong>
+            <p style={{ marginTop: "16px", fontSize: "14.5px", color: "var(--muted-foreground)" }}>
+              Written by <strong style={{ color: "var(--foreground)" }}>{post.author.name}</strong>
             </p>
           )}
         </div>
       </div>
 
-      <section style={{ borderTop: "none", paddingTop: "0" }}>
+      <section style={{ borderTop: "none", padding: "48px 0 80px" }}>
         <div className="wrap" style={{ maxWidth: "800px" }}>
           {postImageUrl && (
             <div style={{ position: "relative", width: "100%", height: "420px", marginBottom: "40px", borderRadius: "8px", overflow: "hidden", border: "1px solid var(--line)" }}>

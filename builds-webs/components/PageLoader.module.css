@@ -1,0 +1,179 @@
+/* ============================================================
+   BuildsWebs Preloader Styles
+   Electric Violet Theme (#9400D3)
+   ============================================================ */
+
+.preloaderOverlay {
+  position: fixed;
+  inset: 0;
+  z-index: 999999;
+  background-color: var(--background, #FCFCFC);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  transition: opacity 0.32s cubic-bezier(0.16, 1, 0.3, 1),
+              visibility 0.32s cubic-bezier(0.16, 1, 0.3, 1);
+  will-change: opacity, visibility;
+}
+
+.visible {
+  opacity: 1;
+  visibility: visible;
+  pointer-events: auto;
+}
+
+.hidden {
+  opacity: 0;
+  visibility: hidden;
+  pointer-events: none;
+}
+
+.centerBox {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 20px;
+}
+
+.spinnerContainer {
+  position: relative;
+  width: 88px;
+  height: 88px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+/* Outer spinning gradient ring */
+.spinnerRing {
+  position: absolute;
+  inset: 0;
+  border-radius: 50%;
+  border: 3px solid var(--muted, #F3EAF4);
+  border-top-color: var(--primary, #9400D3);
+  border-right-color: var(--tertiary, #ED80E9);
+  animation: preloaderSpin 0.9s cubic-bezier(0.55, 0.15, 0.45, 0.85) infinite;
+}
+
+/* Secondary subtle pulse glow ring */
+.pulseGlow {
+  position: absolute;
+  inset: -6px;
+  border-radius: 50%;
+  background: radial-gradient(circle, rgba(148, 0, 211, 0.12) 0%, rgba(148, 0, 211, 0) 70%);
+  animation: pulseScale 1.8s ease-in-out infinite;
+}
+
+/* Centered brand icon */
+.logoWrapper {
+  position: relative;
+  width: 48px;
+  height: 48px;
+  border-radius: 12px;
+  background: #FFFFFF;
+  box-shadow: 0 4px 16px rgba(148, 0, 211, 0.12);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  overflow: hidden;
+  animation: logoBreath 1.8s ease-in-out infinite;
+}
+
+.logoImage {
+  width: 38px;
+  height: 38px;
+  object-fit: contain;
+}
+
+/* Bottom Progress Track */
+.trackWrapper {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 8px;
+}
+
+.progressTrack {
+  width: 140px;
+  height: 3.5px;
+  background-color: var(--muted, #F3EAF4);
+  border-radius: 99px;
+  overflow: hidden;
+  position: relative;
+}
+
+.progressBar {
+  position: absolute;
+  top: 0;
+  left: 0;
+  bottom: 0;
+  width: 50%;
+  background: linear-gradient(90deg, var(--primary, #9400D3) 0%, var(--tertiary, #ED80E9) 100%);
+  border-radius: 99px;
+  animation: indeterminateBar 1.25s cubic-bezier(0.4, 0, 0.2, 1) infinite;
+}
+
+.brandLabel {
+  font-family: var(--font-sans);
+  font-size: 11px;
+  font-weight: 600;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--muted-foreground, #605466);
+}
+
+@keyframes preloaderSpin {
+  0% {
+    transform: rotate(0deg);
+  }
+  100% {
+    transform: rotate(360deg);
+  }
+}
+
+@keyframes pulseScale {
+  0%, 100% {
+    transform: scale(0.92);
+    opacity: 0.6;
+  }
+  50% {
+    transform: scale(1.15);
+    opacity: 1;
+  }
+}
+
+@keyframes logoBreath {
+  0%, 100% {
+    transform: scale(1);
+  }
+  50% {
+    transform: scale(1.05);
+  }
+}
+
+@keyframes indeterminateBar {
+  0% {
+    left: -40%;
+    width: 35%;
+  }
+  50% {
+    left: 25%;
+    width: 60%;
+  }
+  100% {
+    left: 100%;
+    width: 40%;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .spinnerRing,
+  .pulseGlow,
+  .logoWrapper,
+  .progressBar {
+    animation: none;
+  }
+}
+

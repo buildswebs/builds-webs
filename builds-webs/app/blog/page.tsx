@@ -1,14 +1,16 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import Image from "next/image";
+import Breadcrumb from "@/components/Breadcrumb";
+import AuditCta from "@/components/AuditCta";
 import { sanityFetch } from "@/sanity/lib/client";
 import { POSTS_QUERY } from "@/sanity/lib/queries";
 import { urlForImage, type SanityImageSource } from "@/sanity/lib/image";
 
 export const metadata: Metadata = {
-  title: "Blog",
+  title: "Blog | Practical SEO & Web Growth Advice | BuildsWebs",
   description:
-    "Practical advice on local SEO, Google Ads and digital marketing for small businesses in India – from the BuildsWebs team in Greater Noida.",
+    "Practical advice on local SEO, Google Business Profile, Google Ads, and digital growth engineering for businesses in India – from the BuildsWebs team.",
   alternates: { canonical: "https://www.buildswebs.com/blog" },
 };
 
@@ -39,127 +41,178 @@ export default async function BlogPage() {
   }
 
   return (
-    <section style={{ borderTop: "none", paddingTop: "72px" }}>
-      <div className="wrap">
-        <h1 style={{ fontSize: "clamp(32px,4.6vw,56px)", maxWidth: "24ch" }}>
-          Practical advice on growing your local business online
-        </h1>
-        <p className="intro">
-          Tips on local SEO, Google Ads, Google Business Profile and digital
-          marketing for small businesses across India — from our team in Greater
-          Noida.
-        </p>
+    <main className="sp">
+      {/* ── Blog Hero ── */}
+      <div className="sp-hero">
+        <div className="wrap">
+          <Breadcrumb
+            crumbs={[
+              { label: "Home", href: "/" },
+              { label: "Blog" },
+            ]}
+          />
+          <p className="kicker">Growth Guides &amp; Industry Insights</p>
+          <h1>Practical Advice on Growing Your Local Business Online</h1>
+          <p className="lead">
+            Actionable playbooks on local SEO, Google Business Profile, Google Ads,
+            website conversions, and custom software systems for ambitious businesses
+            across India.
+          </p>
+        </div>
+      </div>
 
-        {posts.length === 0 ? (
-          <div
-            style={{
-              marginTop: "48px",
-              padding: "40px 28px",
-              borderRadius: "8px",
-              border: "1px dashed var(--line)",
-              maxWidth: "600px",
-            }}
-          >
-            <h3 style={{ marginBottom: "8px" }}>No posts published yet</h3>
-            <p style={{ color: "var(--muted)", marginBottom: "20px" }}>
-              Posts written in your Sanity Studio will appear here automatically.
-            </p>
-            <Link href="/studio" className="btn" style={{ fontSize: "14px", padding: "10px 18px" }}>
-              Open Sanity Studio →
-            </Link>
-          </div>
-        ) : (
-          <div
-            style={{
-              marginTop: "48px",
-              display: "grid",
-              gridTemplateColumns: "repeat(auto-fill, minmax(320px, 1fr))",
-              gap: "28px",
-            }}
-          >
-            {posts.map((post) => (
-              <article
-                key={post._id}
-                style={{
-                  border: "1px solid var(--line)",
-                  borderRadius: "8px",
-                  overflow: "hidden",
-                  background: "var(--surface)",
-                  display: "flex",
-                  flexDirection: "column",
-                  transition: "border-color 0.15s, transform 0.15s",
-                }}
+      {/* ── Articles Grid ── */}
+      <section>
+        <div className="wrap">
+          {posts.length === 0 ? (
+            <div
+              style={{
+                padding: "48px 36px",
+                borderRadius: "12px",
+                border: "1px dashed var(--border)",
+                backgroundColor: "var(--card)",
+                maxWidth: "640px",
+                margin: "20px 0",
+              }}
+            >
+              <h2 style={{ fontSize: "22px", marginBottom: "12px", color: "var(--foreground)" }}>
+                No articles published yet
+              </h2>
+              <p style={{ color: "var(--muted-foreground)", fontSize: "15px", lineHeight: "1.65", marginBottom: "24px" }}>
+                Articles published in your Sanity Studio will appear here automatically with full search indexing.
+              </p>
+              <Link
+                href="/studio"
+                className="btn"
+                style={{ fontSize: "14px", padding: "10px 20px" }}
               >
-                {(() => {
-                  const imgUrl = urlForImage(post.mainImage)?.width(600).height(400).url();
-                  if (!imgUrl) return null;
-                  return (
-                    <Link href={`/blog/${post.slug}`} style={{ display: "block", position: "relative", height: "200px" }}>
-                      <Image
-                        src={imgUrl}
-                        alt={post.mainImage?.alt || post.title}
-                        fill
-                        style={{ objectFit: "cover" }}
-                      />
-                    </Link>
-                  );
-                })()}
-                <div style={{ padding: "24px", display: "flex", flexDirection: "column", flex: 1 }}>
-                  <div
-                    style={{
-                      display: "flex",
-                      gap: "10px",
-                      fontSize: "13px",
-                      color: "var(--soft)",
-                      marginBottom: "10px",
-                      textTransform: "uppercase",
-                      letterSpacing: "0.04em",
-                    }}
-                  >
-                    {post.category && <span>{post.category}</span>}
-                    {post.category && post.publishedAt && <span>·</span>}
-                    {post.publishedAt && (
-                      <time dateTime={post.publishedAt}>
-                        {new Date(post.publishedAt).toLocaleDateString("en-IN", {
-                          year: "numeric",
-                          month: "short",
-                          day: "numeric",
-                        })}
-                      </time>
-                    )}
-                  </div>
-                  <h3 style={{ marginBottom: "12px", fontSize: "20px" }}>
-                    <Link
-                      href={`/blog/${post.slug}`}
-                      style={{ color: "var(--text)", textDecoration: "none" }}
-                    >
-                      {post.title}
-                    </Link>
-                  </h3>
-                  {post.excerpt && (
-                    <p style={{ color: "var(--muted)", fontSize: "15px", lineHeight: "1.6", flex: 1 }}>
-                      {post.excerpt}
-                    </p>
-                  )}
-                  <div style={{ marginTop: "20px", paddingTop: "16px", borderTop: "1px solid var(--line)" }}>
-                    <Link
-                      href={`/blog/${post.slug}`}
+                <span>Open Sanity Studio</span>
+                <span aria-hidden="true" style={{ marginLeft: "6px" }}>→</span>
+              </Link>
+            </div>
+          ) : (
+            <div
+              style={{
+                display: "grid",
+                gridTemplateColumns: "repeat(auto-fill, minmax(340px, 1fr))",
+                gap: "28px",
+              }}
+            >
+              {posts.map((post) => (
+                <article
+                  key={post._id}
+                  style={{
+                    border: "1px solid var(--border)",
+                    borderRadius: "12px",
+                    overflow: "hidden",
+                    backgroundColor: "var(--card)",
+                    display: "flex",
+                    flexDirection: "column",
+                    boxShadow: "0 4px 16px rgba(0, 0, 0, 0.04)",
+                    transition: "transform 0.25s ease, border-color 0.2s ease, box-shadow 0.25s ease",
+                  }}
+                  className="item"
+                >
+                  {(() => {
+                    const imgUrl = urlForImage(post.mainImage)?.width(600).height(380).url();
+                    if (!imgUrl) return null;
+                    return (
+                      <Link
+                        href={`/blog/${post.slug}`}
+                        style={{
+                          display: "block",
+                          position: "relative",
+                          height: "220px",
+                          width: "100%",
+                          borderBottom: "1px solid var(--border)",
+                        }}
+                      >
+                        <Image
+                          src={imgUrl}
+                          alt={post.mainImage?.alt || post.title}
+                          fill
+                          sizes="(max-width: 768px) 100vw, 400px"
+                          style={{ objectFit: "cover" }}
+                        />
+                      </Link>
+                    );
+                  })()}
+
+                  <div style={{ padding: "26px", display: "flex", flexDirection: "column", flex: 1 }}>
+                    <div
                       style={{
-                        color: "var(--accent)",
-                        fontSize: "14px",
-                        fontWeight: "600",
-                        textDecoration: "none",
+                        display: "flex",
+                        gap: "8px",
+                        fontSize: "12.5px",
+                        fontWeight: 700,
+                        color: "var(--primary)",
+                        marginBottom: "12px",
+                        textTransform: "uppercase",
+                        letterSpacing: "0.05em",
                       }}
                     >
-                      Read article →
-                    </Link>
+                      {post.category && <span>{post.category}</span>}
+                      {post.category && post.publishedAt && <span>·</span>}
+                      {post.publishedAt && (
+                        <time dateTime={post.publishedAt} style={{ color: "var(--muted-foreground)" }}>
+                          {new Date(post.publishedAt).toLocaleDateString("en-IN", {
+                            year: "numeric",
+                            month: "short",
+                            day: "numeric",
+                          })}
+                        </time>
+                      )}
+                    </div>
+
+                    <h2 style={{ marginBottom: "12px", fontSize: "20px", lineHeight: 1.35, fontWeight: 700 }}>
+                      <Link
+                        href={`/blog/${post.slug}`}
+                        style={{ color: "var(--foreground)", textDecoration: "none" }}
+                      >
+                        {post.title}
+                      </Link>
+                    </h2>
+
+                    {post.excerpt && (
+                      <p
+                        style={{
+                          color: "var(--muted-foreground)",
+                          fontSize: "14.5px",
+                          lineHeight: "1.65",
+                          flex: 1,
+                          marginBottom: "20px",
+                        }}
+                      >
+                        {post.excerpt}
+                      </p>
+                    )}
+
+                    <div style={{ marginTop: "auto", paddingTop: "16px", borderTop: "1px solid var(--border)" }}>
+                      <Link
+                        href={`/blog/${post.slug}`}
+                        style={{
+                          color: "var(--primary)",
+                          fontSize: "14px",
+                          fontWeight: 700,
+                          textDecoration: "none",
+                          display: "inline-flex",
+                          alignItems: "center",
+                          gap: "6px",
+                        }}
+                      >
+                        <span>Read article</span>
+                        <span aria-hidden="true">→</span>
+                      </Link>
+                    </div>
                   </div>
-                </div>
-              </article>
-            ))}
-          </div>
-        )}
-      </div>
-    </section>
+                </article>
+              ))}
+            </div>
+          )}
+        </div>
+      </section>
+
+      <AuditCta />
+    </main>
   );
 }

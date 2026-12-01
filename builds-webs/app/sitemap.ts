@@ -25,11 +25,14 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
     { url: `${base}/about/mission`, lastModified: now, changeFrequency: "monthly", priority: 0.7 },
     { url: `${base}/about/vision`, lastModified: now, changeFrequency: "monthly", priority: 0.7 },
     { url: `${base}/about/team`, lastModified: now, changeFrequency: "monthly", priority: 0.7 },
-    { url: `${base}/about/clients`, lastModified: now, changeFrequency: "monthly", priority: 0.7 },
-    { url: `${base}/about/achievements`, lastModified: now, changeFrequency: "monthly", priority: 0.7 },
-    { url: `${base}/about/testimonials`, lastModified: now, changeFrequency: "monthly", priority: 0.7 },
-    { url: `${base}/about/director`, lastModified: now, changeFrequency: "monthly", priority: 0.7 },
     { url: `${base}/about/articles`, lastModified: now, changeFrequency: "weekly", priority: 0.7 },
+
+    // Conversion & Contact Pages
+    { url: `${base}/projects`, lastModified: now, changeFrequency: "monthly", priority: 0.8 },
+    { url: `${base}/our-projects`, lastModified: now, changeFrequency: "monthly", priority: 0.7 },
+    { url: `${base}/contact`, lastModified: now, changeFrequency: "weekly", priority: 0.9 },
+    { url: `${base}/contact-us`, lastModified: now, changeFrequency: "weekly", priority: 0.8 },
+    { url: `${base}/free-audit`, lastModified: now, changeFrequency: "weekly", priority: 0.9 },
 
     // Blog & Legal
     { url: `${base}/blog`, lastModified: now, changeFrequency: "weekly", priority: 0.8 },

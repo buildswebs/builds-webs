@@ -37,9 +37,9 @@
   width: 42px;
   height: 42px;
   border-radius: 10px;
-  background: #1c1516;
+  background: #f7f7f8;
   border: 1px solid var(--line);
-  color: var(--soft);
+  color: #111;
   font-weight: 700;
   font-size: 16px;
   display: grid;
@@ -89,8 +89,9 @@
 .art {
   margin: 22px 0 18px;
   border-radius: 18px;
-  background: linear-gradient(160deg, #181213, #110e0f);
+  background: #ffffff;
   border: 1px solid var(--line);
+  box-shadow: 0 4px 18px rgba(0, 0, 0, 0.04);
   padding: 10px;
   transition: border-color 0.4s, box-shadow 0.4s, transform 0.4s;
 }
@@ -103,16 +104,16 @@
 
 .stepTitle {
   font-size: 19px;
-  font-weight: 600;
+  font-weight: 700;
   margin-bottom: 8px;
-  color: var(--text);
+  color: var(--black);
   letter-spacing: -0.01em;
 }
 
 .stepDesc {
   font-size: 15px;
   line-height: 1.65;
-  color: var(--muted);
+  color: var(--muted-foreground);
   transition: color 0.4s;
 }
 
@@ -121,17 +122,17 @@
   background: var(--accent);
   color: #fff;
   border-color: var(--accent);
-  box-shadow: 0 0 24px rgba(225, 29, 72, 0.5);
+  box-shadow: 0 4px 16px rgba(225, 18, 74, 0.35);
 }
 
 .stepOn .art {
-  border-color: rgba(225, 29, 72, 0.55);
-  box-shadow: 0 0 32px rgba(225, 29, 72, 0.18), inset 0 1px 0 rgba(255, 255, 255, 0.08);
+  border-color: rgba(225, 18, 74, 0.4);
+  box-shadow: 0 8px 26px rgba(225, 18, 74, 0.1);
   transform: translateY(-2px);
 }
 
 .stepOn .stepDesc {
-  color: #e4dfe1;
+  color: #222222;
 }
 
 .stepOn .connFill {
@@ -146,12 +147,12 @@
 
 /* SVG Elements & Micro-animations */
 .panel {
-  fill: #1a1415;
-  stroke: #2e2426;
+  fill: #fbfbfb;
+  stroke: #e2e2e5;
 }
 
 .ln {
-  fill: #34282a;
+  fill: #e5e7eb;
 }
 
 .hot {

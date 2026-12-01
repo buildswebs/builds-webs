@@ -34,7 +34,7 @@ export default function FloatingWidgets() {
         href="https://wa.me/918287593102?text=Hi%2C%20I%20would%20like%20a%20free%20digital%20audit%20for%20my%20business."
         target="_blank"
         rel="noopener"
-        aria-label="Chat with BuildsWebs on WhatsApp"
+        aria-label="Get a free audit on WhatsApp"
       >
         <svg
           width="20"
@@ -48,7 +48,7 @@ export default function FloatingWidgets() {
         >
           <path d="M4 20l1.4-4.2A8 8 0 1 1 8.2 18.7z" />
         </svg>
-        WhatsApp us
+        <span>Get a free audit</span>
       </a>
 
       <button

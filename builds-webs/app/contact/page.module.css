@@ -1,0 +1,416 @@
+/* ── BuildsWebs Contact Us Page Styles (White & Electric Violet Theme) ── */
+
+.contactSection {
+  background-color: var(--background);
+  padding: 64px 0 84px;
+}
+
+@media (min-width: 1024px) {
+  .contactSection {
+    padding: 84px 0 100px;
+  }
+}
+
+.contactGrid {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 40px;
+  align-items: flex-start;
+}
+
+@media (min-width: 1024px) {
+  .contactGrid {
+    grid-template-columns: 1fr 1.35fr;
+    gap: 56px;
+  }
+}
+
+/* Left Column: Contact Infobox */
+.infobox {
+  background-color: var(--muted);
+  border: 1px solid var(--border);
+  border-radius: 16px;
+  padding: 36px 28px;
+  box-shadow: 0 4px 20px rgba(0, 0, 0, 0.03);
+}
+
+@media (min-width: 640px) {
+  .infobox {
+    padding: 44px 36px;
+  }
+}
+
+.infoboxHead {
+  margin-bottom: 28px;
+}
+
+.infoboxTitle {
+  font-family: var(--font-heading);
+  font-size: clamp(24px, 2.6vw, 32px);
+  font-weight: 800;
+  color: var(--foreground);
+  line-height: 1.2;
+  margin: 8px 0;
+  letter-spacing: -0.02em;
+}
+
+.infoboxDesc {
+  font-size: 15.5px;
+  line-height: 1.65;
+  color: var(--muted-foreground);
+}
+
+.contactCardList {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+.contactRow {
+  background-color: var(--card);
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  padding: 20px;
+  display: flex;
+  align-items: flex-start;
+  gap: 16px;
+  text-decoration: none;
+  transition: transform 0.25s ease, border-color 0.2s ease, box-shadow 0.2s ease;
+}
+
+.contactRow:hover {
+  transform: translateY(-3px);
+  border-color: var(--primary);
+  box-shadow: 0 8px 24px rgba(148, 0, 211, 0.1);
+}
+
+.rowIcon {
+  width: 46px;
+  height: 46px;
+  border-radius: 12px;
+  background-color: var(--muted);
+  color: var(--primary);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  border: 1px solid var(--border);
+}
+
+.rowContent {
+  flex: 1;
+}
+
+.rowLabel {
+  font-size: 12px;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  color: var(--primary);
+  margin-bottom: 4px;
+  display: block;
+}
+
+.rowValue {
+  font-size: 16.5px;
+  font-weight: 700;
+  color: var(--foreground);
+  line-height: 1.35;
+  margin-bottom: 3px;
+  word-break: break-word;
+}
+
+.rowSub {
+  font-size: 13px;
+  color: var(--muted-foreground);
+  line-height: 1.5;
+}
+
+/* Right Column: Contact Formbox */
+.formbox {
+  background-color: var(--card);
+  border: 1px solid var(--border);
+  border-radius: 16px;
+  padding: 36px 28px;
+  box-shadow: var(--shadow-theme);
+}
+
+@media (min-width: 640px) {
+  .formbox {
+    padding: 44px 38px;
+  }
+}
+
+.formboxHead {
+  margin-bottom: 28px;
+}
+
+.formboxTitle {
+  font-family: var(--font-heading);
+  font-size: clamp(24px, 2.6vw, 32px);
+  font-weight: 800;
+  color: var(--foreground);
+  line-height: 1.2;
+  margin: 8px 0;
+  letter-spacing: -0.02em;
+}
+
+.formboxDesc {
+  font-size: 15.5px;
+  line-height: 1.65;
+  color: var(--muted-foreground);
+}
+
+.formFieldsGrid {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 18px;
+}
+
+@media (min-width: 640px) {
+  .formFieldsGrid {
+    grid-template-columns: 1fr 1fr;
+  }
+  .fullSpan {
+    grid-column: 1 / -1;
+  }
+}
+
+.fieldGroup {
+  display: flex;
+  flex-direction: column;
+}
+
+.fieldLabel {
+  font-size: 13.5px;
+  font-weight: 600;
+  color: var(--foreground);
+  margin-bottom: 7px;
+}
+
+.inputWrap {
+  position: relative;
+  display: flex;
+  align-items: center;
+}
+
+.inputIcon {
+  position: absolute;
+  left: 14px;
+  color: var(--muted-foreground);
+  pointer-events: none;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.inputControl {
+  width: 100%;
+  min-height: 48px;
+  padding: 0 16px 0 44px;
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  background-color: var(--background);
+  font-size: 14.5px;
+  color: var(--foreground);
+  font-family: inherit;
+  transition: border-color 0.15s ease, box-shadow 0.15s ease;
+  outline: none;
+}
+
+.inputControl:focus {
+  border-color: var(--primary);
+  box-shadow: 0 0 0 3px rgba(148, 0, 211, 0.14);
+}
+
+.selectControl {
+  width: 100%;
+  min-height: 48px;
+  padding: 0 40px 0 44px;
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  background-color: var(--background);
+  font-size: 14.5px;
+  color: var(--foreground);
+  font-family: inherit;
+  appearance: none;
+  cursor: pointer;
+  outline: none;
+  transition: border-color 0.15s ease, box-shadow 0.15s ease;
+}
+
+.selectControl:focus {
+  border-color: var(--primary);
+  box-shadow: 0 0 0 3px rgba(148, 0, 211, 0.14);
+}
+
+.selectArrow {
+  position: absolute;
+  right: 14px;
+  color: var(--muted-foreground);
+  pointer-events: none;
+}
+
+.textareaControl {
+  width: 100%;
+  min-height: 120px;
+  padding: 14px 16px 14px 44px;
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  background-color: var(--background);
+  font-size: 14.5px;
+  color: var(--foreground);
+  font-family: inherit;
+  resize: vertical;
+  outline: none;
+  transition: border-color 0.15s ease, box-shadow 0.15s ease;
+}
+
+.textareaControl:focus {
+  border-color: var(--primary);
+  box-shadow: 0 0 0 3px rgba(148, 0, 211, 0.14);
+}
+
+.textareaIcon {
+  position: absolute;
+  left: 14px;
+  top: 16px;
+  color: var(--muted-foreground);
+  pointer-events: none;
+}
+
+.submitBtn {
+  width: 100%;
+  min-height: 50px;
+  background-color: var(--primary);
+  color: var(--primary-foreground);
+  border: 1px solid var(--primary);
+  border-radius: var(--radius);
+  font-size: 15.5px;
+  font-weight: 700;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  cursor: pointer;
+  transition: background-color 0.15s ease, transform 0.15s ease, box-shadow 0.15s ease;
+  box-shadow: 0 4px 16px rgba(148, 0, 211, 0.2);
+}
+
+.submitBtn:hover {
+  background-color: var(--primary-dark);
+  transform: translateY(-2px);
+  box-shadow: 0 8px 24px rgba(148, 0, 211, 0.3);
+}
+
+.waBtn {
+  width: 100%;
+  min-height: 46px;
+  margin-top: 12px;
+  background-color: #25D366;
+  color: #ffffff;
+  border: 1px solid #25D366;
+  border-radius: var(--radius);
+  font-size: 14.5px;
+  font-weight: 700;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  text-decoration: none;
+  cursor: pointer;
+  transition: background-color 0.15s ease, transform 0.15s ease;
+}
+
+.waBtn:hover {
+  background-color: #1eb857;
+  color: #ffffff;
+  transform: translateY(-1px);
+}
+
+.successBox {
+  padding: 18px 20px;
+  background-color: #e8f9ee;
+  border: 1px solid #25D366;
+  border-radius: var(--radius);
+  color: #0e6330;
+  margin-bottom: 22px;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  font-size: 14.5px;
+  font-weight: 600;
+}
+
+/* ── Map Section ── */
+.mapSection {
+  background-color: var(--background);
+  padding: 0 0 84px;
+}
+
+.mapWrapper {
+  position: relative;
+  border-radius: 16px;
+  overflow: hidden;
+  border: 1px solid var(--border);
+  box-shadow: 0 8px 30px rgba(0, 0, 0, 0.05);
+  height: 440px;
+}
+
+.mapIframe {
+  width: 100%;
+  height: 100%;
+  border: 0;
+  display: block;
+}
+
+.mapCard {
+  position: absolute;
+  bottom: 24px;
+  left: 24px;
+  background-color: var(--card);
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  padding: 20px 22px;
+  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.12);
+  z-index: 2;
+  max-width: 340px;
+}
+
+@media (max-width: 600px) {
+  .mapCard {
+    left: 14px;
+    right: 14px;
+    bottom: 14px;
+    max-width: none;
+  }
+}
+
+.mapCardTitle {
+  font-size: 16px;
+  font-weight: 700;
+  color: var(--foreground);
+  margin-bottom: 4px;
+}
+
+.mapCardAddress {
+  font-size: 13.5px;
+  color: var(--muted-foreground);
+  line-height: 1.5;
+  margin-bottom: 12px;
+}
+
+.mapCardLink {
+  font-size: 13px;
+  font-weight: 700;
+  color: var(--primary);
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  text-decoration: none;
+}
+
+.mapCardLink:hover {
+  text-decoration: underline;
+}
+

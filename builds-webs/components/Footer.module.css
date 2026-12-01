@@ -1,69 +1,348 @@
-/* Footer.module.css */
+/* ============================================================
+   BuildsWebs Footer Styles
+   Theme Design: Electric Violet (#9400D3) & Crisp Editorial
+   ============================================================ */
 
 .footer {
-  border-top: 1px solid var(--line);
-  padding: 36px 0;
-  font-size: 15px;
-  color: var(--muted);
+  background-color: var(--background, #FCFCFC);
+  border-top: 1px solid var(--border, #E6D7E9);
+  padding: 64px 0 32px;
+  position: relative;
+  overflow: hidden;
 }
 
-.inner {
-  display: flex;
-  flex-wrap: wrap;
-  justify-content: space-between;
-  gap: 20px;
+.wrap {
+  max-width: 1280px;
+  margin: 0 auto;
+  padding: 0 24px;
 }
 
-.brand {
+@media (min-width: 768px) {
+  .wrap {
+    padding: 0 36px;
+  }
+}
+
+/* ── 1. Top Row: Brand & Newsletter ── */
+.topRow {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 36px;
+  padding-bottom: 48px;
+  border-bottom: 1px solid var(--border, #E6D7E9);
+  align-items: start;
+}
+
+@media (min-width: 900px) {
+  .topRow {
+    grid-template-columns: 1.3fr 1.1fr;
+    gap: 48px;
+    align-items: center;
+  }
+}
+
+.brandBlock {
   display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+
+.brandLink {
+  display: inline-flex;
   align-items: center;
-  gap: 12px;
-  color: var(--text);
   text-decoration: none;
-  font-weight: 700;
-  font-size: 19px;
-  letter-spacing: -0.01em;
 }
 
-.brandImg {
-  height: 41px;
+.brandLogo {
+  height: 38px;
   width: auto;
+  max-width: 175px;
   object-fit: contain;
   display: block;
 }
 
-.logo {
-  width: 36px;
-  height: 36px;
-  border: 1px dashed var(--muted);
-  border-radius: 6px;
-  display: grid;
-  place-items: center;
-  font-size: 10px;
-  font-weight: 500;
-  color: var(--muted);
-  flex-shrink: 0;
-}
-
-.address {
-  margin-top: 12px;
+.tagline {
   font-size: 15px;
-  color: var(--muted);
+  line-height: 1.6;
+  color: var(--foreground, #111111);
+  font-weight: 500;
+  max-width: 440px;
 }
 
-.nav {
+.companyName {
+  font-size: 13px;
+  color: var(--muted-foreground, #605466);
+  font-weight: 400;
+}
+
+/* Social Row */
+.socialRow {
   display: flex;
   align-items: center;
-  gap: 20px;
-  flex-wrap: wrap;
+  gap: 12px;
+  margin-top: 4px;
 }
 
-.nav a {
-  color: var(--muted);
+.socialBtn {
+  width: 40px;
+  height: 40px;
+  border-radius: 50%;
+  background: var(--card, #FFFFFF);
+  border: 1px solid var(--border, #E6D7E9);
+  color: var(--foreground, #111111);
+  display: flex;
+  align-items: center;
+  justify-content: center;
   text-decoration: none;
-  font-size: 15px;
+  transition: all 0.2s cubic-bezier(0.16, 1, 0.3, 1);
+  box-shadow: 0 2px 6px rgba(0, 0, 0, 0.02);
 }
 
-.nav a:hover {
-  color: var(--text);
+.socialBtn:hover {
+  background: var(--primary, #9400D3);
+  color: #FFFFFF;
+  border-color: var(--primary, #9400D3);
+  transform: translateY(-2.5px);
+  box-shadow: 0 6px 16px rgba(148, 0, 211, 0.22);
+}
+
+/* Newsletter Column */
+.newsletterCol {
+  display: flex;
+  flex-direction: column;
+}
+
+@media (min-width: 900px) {
+  .newsletterCol {
+    align-items: flex-end;
+  }
+}
+
+.newsletterBox {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  width: 100%;
+  max-width: 480px;
+}
+
+.newsletterTitle {
+  font-family: var(--font-heading);
+  font-size: 15px;
+  font-weight: 700;
+  color: var(--foreground, #111111);
+}
+
+.newsletterSub {
+  font-size: 13px;
+  line-height: 1.5;
+  color: var(--muted-foreground, #605466);
+  margin-bottom: 4px;
+}
+
+.newsletterForm {
+  display: flex;
+  align-items: center;
+  background: var(--card, #FFFFFF);
+  border: 1.5px solid var(--border, #E6D7E9);
+  border-radius: 99px;
+  padding: 4px 6px 4px 18px;
+  transition: border-color 0.2s ease, box-shadow 0.2s ease;
+  width: 100%;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.03);
+}
+
+.newsletterForm:focus-within {
+  border-color: var(--primary, #9400D3);
+  box-shadow: 0 0 0 3px rgba(148, 0, 211, 0.12);
+}
+
+.newsletterInput {
+  flex: 1;
+  border: none;
+  background: transparent;
+  outline: none;
+  font-family: var(--font-sans);
+  font-size: 14px;
+  color: var(--foreground, #111111);
+  padding: 8px 4px;
+}
+
+.newsletterInput::placeholder {
+  color: var(--muted-foreground, #605466);
+  opacity: 0.75;
+}
+
+.newsletterBtn {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  background: var(--primary, #9400D3);
+  color: #FFFFFF;
+  border: none;
+  outline: none;
+  padding: 10px 22px;
+  border-radius: 99px;
+  font-family: var(--font-heading);
+  font-size: 13.5px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: background-color 0.15s ease, transform 0.15s ease;
+  white-space: nowrap;
+}
+
+.newsletterBtn:hover {
+  background: #7a00ad;
+  transform: translateY(-1px);
+}
+
+.newsletterSuccess {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 12px 18px;
+  background: #F3EAF4;
+  color: var(--primary, #9400D3);
+  border: 1px solid var(--border, #E6D7E9);
+  border-radius: 12px;
+  font-size: 13.5px;
+  font-weight: 600;
+}
+
+/* ── 2. Middle Section: Link Grid ── */
+.linkGrid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 36px 20px;
+  padding: 48px 0;
+  border-bottom: 1px solid var(--border, #E6D7E9);
+}
+
+@media (min-width: 640px) {
+  .linkGrid {
+    grid-template-columns: repeat(3, 1fr);
+  }
+}
+
+@media (min-width: 960px) {
+  .linkGrid {
+    grid-template-columns: repeat(5, 1fr);
+    gap: 32px;
+  }
+}
+
+.col {
+  display: flex;
+  flex-direction: column;
+}
+
+.colHeading {
+  font-family: var(--font-heading);
+  font-size: 11.5px;
+  font-weight: 700;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--muted-foreground, #605466);
+  margin-bottom: 18px;
+}
+
+.linkList {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 11px;
+}
+
+.linkList a {
+  font-size: 14px;
+  color: var(--foreground, #111111);
+  opacity: 0.82;
+  text-decoration: none;
+  transition: color 0.15s ease, opacity 0.15s ease, transform 0.15s ease;
+  display: inline-block;
+}
+
+.linkList a:hover {
+  opacity: 1;
+  color: var(--primary, #9400D3);
+  transform: translateX(2px);
+}
+
+.highlightLink {
+  color: var(--primary, #9400D3) !important;
+  font-weight: 600 !important;
+  opacity: 1 !important;
+}
+
+/* ── 3. Bottom Section with Giant Background Watermark ── */
+.bottomSection {
+  position: relative;
+  padding: 56px 0 16px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+}
+
+.giantWatermark {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  font-family: var(--font-heading);
+  font-size: clamp(54px, 12vw, 150px);
+  font-weight: 900;
+  letter-spacing: -0.04em;
+  color: rgba(148, 0, 211, 0.05);
+  user-select: none;
+  pointer-events: none;
+  white-space: nowrap;
+  line-height: 1;
+  z-index: 1;
+}
+
+.bottomContent {
+  position: relative;
+  z-index: 2;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 12px;
+  text-align: center;
+}
+
+.copyright {
+  font-size: 13.5px;
+  color: var(--muted-foreground, #605466);
+}
+
+.bottomLinks {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 10px 14px;
+  font-size: 13px;
+}
+
+.bottomLinks a {
+  color: var(--muted-foreground, #605466);
+  text-decoration: none;
+  transition: color 0.15s ease;
+}
+
+.bottomLinks a:hover {
+  color: var(--primary, #9400D3);
+}
+
+.dotSeparator {
+  color: var(--border, #E6D7E9);
+  font-size: 10px;
+}
+
+.backToTop {
+  font-weight: 600;
+  color: var(--primary, #9400D3) !important;
 }

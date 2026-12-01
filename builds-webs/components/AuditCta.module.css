@@ -1,20 +1,47 @@
-/* Shared components */
+/* AuditCta.module.css – Lavender & Violet Theme */
 
-/* AuditCta.module.css */
 .section {
-  background: var(--surface);
-  padding: 72px 0;
-  border-top: 1px solid var(--line);
+  padding: 60px 0 80px;
+  background-color: var(--background);
+}
+
+.card {
+  background-color: var(--secondary);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  padding: 44px 36px;
+  box-shadow: var(--shadow-theme);
+}
+
+.card h2 {
+  font-size: clamp(26px, 3.4vw, 38px);
+  color: var(--foreground);
+  margin-bottom: 12px;
+}
+
+.card p {
+  color: var(--secondary-foreground);
+  max-width: 720px;
+  font-size: 17px;
+  line-height: 1.6;
 }
 
 .actions {
   display: flex;
+  align-items: center;
   flex-wrap: wrap;
-  gap: 12px;
+  gap: 14px;
   margin-top: 28px;
 }
 
-@media (max-width: 480px) {
+@media (max-width: 600px) {
+  .card {
+    padding: 30px 20px;
+  }
+  .actions {
+    flex-direction: column;
+    align-items: stretch;
+  }
   .actions a {
     width: 100%;
     text-align: center;

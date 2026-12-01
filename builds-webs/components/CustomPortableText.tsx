@@ -12,7 +12,7 @@ const components: PortableTextComponents = {
         return null;
       }
       return (
-        <figure style={{ margin: "32px 0" }}>
+        <figure style={{ margin: "36px 0" }}>
           <Image
             src={imgUrl}
             alt={value.alt || "Blog image"}
@@ -22,15 +22,15 @@ const components: PortableTextComponents = {
               width: "100%",
               height: "auto",
               borderRadius: "8px",
-              border: "1px solid var(--line)",
+              border: "1px solid var(--border)",
             }}
           />
           {value.alt && (
             <figcaption
               style={{
-                fontSize: "13px",
-                color: "var(--soft)",
-                marginTop: "8px",
+                fontSize: "13.5px",
+                color: "var(--muted-foreground, #605466)",
+                marginTop: "10px",
                 textAlign: "center",
               }}
             >
@@ -49,6 +49,9 @@ const components: PortableTextComponents = {
           marginTop: "48px",
           marginBottom: "16px",
           lineHeight: "1.25",
+          color: "var(--foreground, #111111)",
+          fontWeight: 800,
+          letterSpacing: "-0.02em",
         }}
       >
         {children}
@@ -57,22 +60,39 @@ const components: PortableTextComponents = {
     h3: ({ children }) => (
       <h3
         style={{
-          fontSize: "20px",
+          fontSize: "clamp(20px, 2.2vw, 24px)",
           marginTop: "36px",
-          marginBottom: "12px",
+          marginBottom: "14px",
           lineHeight: "1.35",
+          color: "var(--foreground, #111111)",
+          fontWeight: 700,
+          letterSpacing: "-0.01em",
         }}
       >
         {children}
       </h3>
     ),
+    h4: ({ children }) => (
+      <h4
+        style={{
+          fontSize: "18px",
+          marginTop: "28px",
+          marginBottom: "12px",
+          lineHeight: "1.4",
+          color: "var(--foreground, #111111)",
+          fontWeight: 700,
+        }}
+      >
+        {children}
+      </h4>
+    ),
     normal: ({ children }) => (
       <p
         style={{
           fontSize: "17px",
-          lineHeight: "1.75",
+          lineHeight: "1.8",
           marginBottom: "20px",
-          color: "var(--muted)",
+          color: "var(--foreground, #111111)",
         }}
       >
         {children}
@@ -81,11 +101,15 @@ const components: PortableTextComponents = {
     blockquote: ({ children }) => (
       <blockquote
         style={{
-          borderLeft: "3px solid var(--accent)",
-          paddingLeft: "20px",
-          margin: "28px 0",
+          borderLeft: "4px solid var(--primary, #9400D3)",
+          background: "var(--muted, #F3EAF4)",
+          padding: "18px 24px",
+          margin: "32px 0",
+          borderRadius: "0 8px 8px 0",
           fontStyle: "italic",
-          color: "var(--text)",
+          color: "var(--foreground, #111111)",
+          fontSize: "17.5px",
+          lineHeight: "1.75",
         }}
       >
         {children}
@@ -104,9 +128,11 @@ const components: PortableTextComponents = {
           rel={rel}
           target={target}
           style={{
-            color: "var(--accent)",
+            color: "var(--primary, #9400D3)",
             textDecoration: "underline",
             textUnderlineOffset: "3px",
+            fontWeight: 600,
+            transition: "opacity 0.15s ease",
           }}
         >
           {children}
@@ -114,18 +140,37 @@ const components: PortableTextComponents = {
       );
     },
     strong: ({ children }) => (
-      <strong style={{ color: "var(--text)", fontWeight: "600" }}>
+      <strong style={{ color: "var(--foreground, #111111)", fontWeight: 700 }}>
         {children}
       </strong>
+    ),
+    em: ({ children }) => (
+      <em style={{ fontStyle: "italic", color: "inherit" }}>{children}</em>
+    ),
+    code: ({ children }) => (
+      <code
+        style={{
+          fontFamily: "var(--font-mono)",
+          background: "rgba(148, 0, 211, 0.08)",
+          color: "var(--primary, #9400D3)",
+          padding: "3px 7px",
+          borderRadius: "4px",
+          fontSize: "0.88em",
+          fontWeight: 600,
+        }}
+      >
+        {children}
+      </code>
     ),
   },
   list: {
     bullet: ({ children }) => (
       <ul
         style={{
-          margin: "16px 0 24px 24px",
-          lineHeight: "1.75",
-          color: "var(--muted)",
+          margin: "18px 0 26px 24px",
+          lineHeight: "1.8",
+          color: "var(--foreground, #111111)",
+          listStyleType: "disc",
         }}
       >
         {children}
@@ -134,13 +179,40 @@ const components: PortableTextComponents = {
     number: ({ children }) => (
       <ol
         style={{
-          margin: "16px 0 24px 24px",
-          lineHeight: "1.75",
-          color: "var(--muted)",
+          margin: "18px 0 26px 24px",
+          lineHeight: "1.8",
+          color: "var(--foreground, #111111)",
+          listStyleType: "decimal",
         }}
       >
         {children}
       </ol>
+    ),
+  },
+  listItem: {
+    bullet: ({ children }) => (
+      <li
+        style={{
+          marginBottom: "10px",
+          color: "var(--foreground, #111111)",
+          fontSize: "17px",
+          lineHeight: "1.75",
+        }}
+      >
+        {children}
+      </li>
+    ),
+    number: ({ children }) => (
+      <li
+        style={{
+          marginBottom: "10px",
+          color: "var(--foreground, #111111)",
+          fontSize: "17px",
+          lineHeight: "1.75",
+        }}
+      >
+        {children}
+      </li>
     ),
   },
 };

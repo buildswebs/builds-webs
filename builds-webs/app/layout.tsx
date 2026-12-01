@@ -57,8 +57,8 @@ export default function RootLayout({
                   telephone: "+91-8287593102",
                   email: "buildswebssolutions@gmail.com",
                   sameAs: [
-                    "https://www.linkedin.com/company/buildswebs",
-                    "https://github.com/buildswebs"
+                    "https://www.linkedin.com/in/builds-webs-576548451/",
+                    "https://www.instagram.com/buildswebsdotcom/"
                   ]
                 },
                 {

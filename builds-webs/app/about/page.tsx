@@ -34,29 +34,9 @@ const aboutSections = [
     desc: "To be India's most trusted partner for local search dominance and enquiry generation.",
   },
   {
-    href: "/about/director",
-    title: "Meet Our Director",
-    desc: "Leadership, hands-on engineering mindset, and dedication to measurable client success.",
-  },
-  {
     href: "/about/team",
     title: "Our Team",
-    desc: "Experienced SEO specialists, Google Ads engineers, full-stack developers, and content writers.",
-  },
-  {
-    href: "/about/clients",
-    title: "Our Clients",
-    desc: "Doctors, retail stores, coaching institutes, and service companies we proudly partner with.",
-  },
-  {
-    href: "/about/achievements",
-    title: "Our Achievements",
-    desc: "Milestones, Google top-3 rankings delivered, and thousands of monthly enquiries driven.",
-  },
-  {
-    href: "/about/testimonials",
-    title: "Testimonials",
-    desc: "Unvarnished, verified feedback from real business owners who trust BuildsWebs.",
+    desc: "The people who build and run your growth.",
   },
   {
     href: "/about/articles",

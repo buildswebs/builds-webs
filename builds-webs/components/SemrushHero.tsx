@@ -31,12 +31,10 @@ export default function SemrushHero() {
           <span className={styles.gradientText}>into enquiries.</span>
         </h1>
 
-        {/* Subtitle (Original Copy) */}
+        {/* Subtitle */}
         <p className={styles.subtitle}>
-          BuildsWebs is a digital growth agency in Greater Noida. We work with
-          businesses across India on local SEO, Google Business Profile, Google
-          Ads, websites and WhatsApp follow-up, so customers searching near you
-          find you first.
+          Local SEO, Google Business Profile, Google Ads and WhatsApp follow-up
+          for businesses anywhere in India. Start with a free written audit.
         </p>
 
         {/* Search & Audit Bar */}
@@ -63,38 +61,14 @@ export default function SemrushHero() {
           </div>
 
           <button type="submit" className={styles.auditBtn}>
-            <span>Get Free Audit</span>
+            <span>Get a free audit</span>
             <span aria-hidden="true">→</span>
           </button>
         </form>
 
         {/* Bento Showcase Grid (Perfect Sharpened Square Cards) */}
         <div className={styles.bentoGrid}>
-          {/* Card 1: Featured Brand Card */}
-          <div className={styles.brandCard}>
-            <div className={styles.brandCardPattern} aria-hidden="true" />
-            <div>
-              <h2 className={styles.brandCardTitle}>
-                Get found in search and AI answers.
-              </h2>
-              <p className={styles.brandCardDesc}>
-                Powered by local SEO, Google Business Profile optimization, and
-                verified review workflows. BuildsWebs puts your business where
-                nearby customers look first.
-              </p>
-            </div>
-            <a
-              href={`${WA_BASE}?text=Hi%2C%20I%20would%20like%20a%20free%20audit%20for%20my%20business.`}
-              target="_blank"
-              rel="noopener noreferrer"
-              className={styles.brandCardBtn}
-            >
-              <span>Claim Free Audit</span>
-              <span aria-hidden="true">→</span>
-            </a>
-          </div>
-
-          {/* Card 2: Visibility Overview Card */}
+          {/* Card 1: Visibility Overview Card */}
           <div className={styles.overviewCard}>
             <div>
               <div className={styles.overviewHeader}>

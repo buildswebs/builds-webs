@@ -222,26 +222,45 @@ export default function CustomSoftwarePage() {
             crumbs={[
               { label: "Home", href: "/" },
               { label: "Services", href: "/services" },
-              { label: "Custom software" },
+              { label: "Custom Software" },
             ]}
           />
-          <h1>Custom Software Engineering Services Built for Scalable Growth</h1>
+          <p className="kicker">Bespoke Engineering &amp; SaaS Systems</p>
+          <h1>Custom Software Development &amp; Enterprise Web Application Engineering</h1>
           <p className="lead">
-            When standard SaaS and off-the-shelf templates cannot keep up with your
-            business, we engineer custom software systems: full-stack web applications,
-            cloud-native SaaS platforms, operational portals, and high-throughput APIs.
+            When off-the-shelf software and generic SaaS tools cannot keep up with your
+            unique workflows, we engineer bespoke web software: full-stack applications,
+            cloud-native SaaS platforms, back-office operational portals, and high-throughput
+            APIs designed for high concurrency and long-term scale.
           </p>
+
+          <div className="hero-pills">
+            <span className="hero-pill">
+              <span className="hero-pill-dot" />
+              <span>100% Source Code &amp; IP Ownership</span>
+            </span>
+            <span className="hero-pill">
+              <span className="hero-pill-dot" />
+              <span>Zero Monthly Seat Licensing Fees</span>
+            </span>
+            <span className="hero-pill">
+              <span className="hero-pill-dot" />
+              <span>Cloud-Native High-Throughput Architecture</span>
+            </span>
+          </div>
+
           <div className="actions">
             <a
               className="btn"
-              href="https://wa.me/918287593102?text=Hi%2C%20I%20would%20like%20to%20discuss%20custom%20software%20engineering%20services%20for%20my%20business."
+              href="https://wa.me/918287593102?text=Hi%2C%20I%20would%20like%20a%20free%20audit%20and%20consultation%20for%20my%20software%20project."
               target="_blank"
               rel="noopener noreferrer"
             >
-              Discuss Your Software Project on WhatsApp
+              <span>Get a free audit</span>
+              <span aria-hidden="true">→</span>
             </a>
-            <a className="btn alt" href="/services">
-              Explore all services
+            <a className="btn alt" href="tel:+918287593102">
+              Call +91 82875 93102
             </a>
           </div>
         </div>
@@ -250,12 +269,15 @@ export default function CustomSoftwarePage() {
       {/* ── 9 Applications We Engineer ── */}
       <section>
         <div className="wrap">
-          <h2>Custom Software Engineering Solutions We Build</h2>
-          <p className="intro">
-            From modern cloud SaaS products to mission-critical internal portals,
-            here are the specialized software solutions we design, build, and scale
-            for businesses in India:
-          </p>
+          <div className="section-head">
+            <p className="kicker">Bespoke Software Systems</p>
+            <h2>Custom software engineering solutions we build</h2>
+            <p className="intro">
+              From modern cloud SaaS products to mission-critical internal portals,
+              here are the specialized software solutions we design, build, and scale
+              for businesses in India:
+            </p>
+          </div>
 
           <div className={styles.appsGrid}>
             {SOFTWARE_SOLUTIONS.map((app) => (
@@ -279,13 +301,16 @@ export default function CustomSoftwarePage() {
       </section>
 
       {/* ── Architecture Pillars ── */}
-      <section>
+      <section className="sp-section-alt">
         <div className="wrap">
-          <h2>Our Core Software Architecture Principles</h2>
-          <p className="intro">
-            We don&apos;t just write code; we design resilient systems engineered for
-            long-term stability, speed, and clear ownership.
-          </p>
+          <div className="section-head">
+            <p className="kicker">System Architecture</p>
+            <h2>Our core software engineering principles</h2>
+            <p className="intro">
+              We don&apos;t just write code; we design resilient systems engineered for
+              long-term stability, speed, security, and clear business ownership.
+            </p>
+          </div>
 
           <div className={styles.pillarsGrid}>
             {ARCHITECTURE_PILLARS.map((p) => (
@@ -302,11 +327,14 @@ export default function CustomSoftwarePage() {
       {/* ── Industries & Business Workflows ── */}
       <section>
         <div className="wrap">
-          <h2>Industry Workflows & Business Systems We Build For</h2>
-          <p className="intro">
-            Custom software pays for itself when it automates your most complex,
-            time-consuming operational bottlenecks.
-          </p>
+          <div className="section-head">
+            <p className="kicker">High-Value Automations</p>
+            <h2>Industry workflows &amp; operational systems we build for</h2>
+            <p className="intro">
+              Custom software pays for itself when it automates your most complex,
+              time-consuming operational bottlenecks and replaces messy spreadsheets.
+            </p>
+          </div>
 
           <div className={styles.industryGrid}>
             {INDUSTRIES_SERVED.map((item) => (
@@ -324,9 +352,15 @@ export default function CustomSoftwarePage() {
       </section>
 
       {/* ── Engineering Approach ── */}
-      <section>
+      <section className="sp-section-alt">
         <div className="wrap">
-          <h2>What is included in every engineering engagement</h2>
+          <div className="section-head">
+            <p className="kicker">Core Deliverables</p>
+            <h2>What is included in every engineering engagement</h2>
+            <p className="intro">
+              Complete end-to-end software delivery from initial database architecture to deployment and monitoring.
+            </p>
+          </div>
           <div className="list">
             {[
               {
@@ -362,8 +396,15 @@ export default function CustomSoftwarePage() {
       {/* ── FAQ ── */}
       <section>
         <div className="wrap">
-          <h2>Frequently asked questions about custom software</h2>
-          <div className="list">
+          <div className="section-head">
+            <p className="kicker">Frequently Asked Questions</p>
+            <h2>Frequently asked questions about custom software</h2>
+            <p className="intro">
+              Clear answers regarding pricing models, tech stacks, source code ownership, and enterprise data security.
+            </p>
+          </div>
+
+          <div style={{ maxWidth: "860px" }}>
             <details>
               <summary>How much do custom software engineering services cost in India?</summary>
               <p>

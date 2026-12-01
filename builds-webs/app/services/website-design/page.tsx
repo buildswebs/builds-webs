@@ -4,60 +4,286 @@ import Breadcrumb from "@/components/Breadcrumb";
 import ServiceLinks from "@/components/ServiceLinks";
 
 export const metadata: Metadata = {
-  title: "Website Design",
+  title: "Website Design & Development India | BuildsWebs",
   description:
-    "Fast, mobile-first website design for local businesses in India. Designed to turn visitors into calls and messages.",
+    "Fast, conversion-focused, mobile-first website design for Indian businesses. Built with clean code, dedicated service pages, and built-in local SEO to turn visitors into enquiries.",
   alternates: { canonical: "https://www.buildswebs.com/services/website-design" },
 };
+
+const WA_URL =
+  "https://wa.me/918287593102?text=Hi%2C%20I%20would%20like%20to%20discuss%20a%20website%20design%20project%20for%20my%20business.";
+const CALL_URL = "tel:+918287593102";
 
 export default function WebsiteDesignPage() {
   return (
     <main className="sp">
+      {/* ── 1. Hero Section ── */}
       <div className="sp-hero">
         <div className="wrap">
-          <Breadcrumb crumbs={[{ label: "Home", href: "/" }, { label: "Services", href: "/services" }, { label: "Website design" }]} />
-          <h1>Website design that turns visitors into enquiries</h1>
-          <p className="lead">A website should make it easy for a visitor to call or message you. We design fast, mobile-first websites with a clear page for each service and a structure that search engines can read.</p>
+          <Breadcrumb
+            crumbs={[
+              { label: "Home", href: "/" },
+              { label: "Services", href: "/services" },
+              { label: "Website Design" },
+            ]}
+          />
+          <p className="kicker">Conversion-Focused Web Engineering</p>
+          <h1>Website Design &amp; Development Built to Turn Visitors into Enquiries</h1>
+          <p className="lead">
+            A website is not an art project—it is your 24/7 commercial front desk.
+            We engineer lightning-fast, mobile-first websites with clean layouts,
+            dedicated pages for each service, and frictionless WhatsApp and call
+            triggers so casual visitors become qualified leads.
+          </p>
+
+          <div className="hero-pills">
+            <span className="hero-pill">
+              <span className="hero-pill-dot" />
+              <span>Sub-2-Second Load Times</span>
+            </span>
+            <span className="hero-pill">
+              <span className="hero-pill-dot" />
+              <span>100% Mobile Responsive Architecture</span>
+            </span>
+            <span className="hero-pill">
+              <span className="hero-pill-dot" />
+              <span>Built-in Technical SEO</span>
+            </span>
+          </div>
+
           <div className="actions">
-            <a className="btn" href="https://wa.me/918287593102?text=Hi%2C%20I%20would%20like%20to%20know%20more%20about%20Website%20design%20for%20my%20business." target="_blank" rel="noopener">Ask about Website design on WhatsApp</a>
-            <a className="btn alt" href="/services">See all services</a>
+            <a
+              className="btn"
+              href={WA_URL}
+              target="_blank"
+              rel="noopener noreferrer"
+            >
+              <span>Get a free audit</span>
+              <span aria-hidden="true">→</span>
+            </a>
+            <a className="btn alt" href={CALL_URL}>
+              Call +91 82875 93102
+            </a>
           </div>
         </div>
       </div>
 
+      {/* ── 2. Why Website Architecture Matters ── */}
+      <section className="sp-section-alt">
+        <div className="wrap">
+          <div className="section-head">
+            <p className="kicker">Conversion Engineering</p>
+            <h2>Over 80% of local visitors will leave a website that takes longer than 3 seconds to load</h2>
+            <p className="intro">
+              Most agency websites are heavy, bloated with unused plugins, and look confusing on smartphones. If a prospective client arrives from Google and cannot find your phone number, service list, or pricing in 5 seconds, they bounce back to search and click your competitor. We fix the leaks in your customer funnel.
+            </p>
+          </div>
+
+          <div className="list">
+            <div className="item">
+              <div className="item-icon">
+                <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
+                  <rect width="18" height="18" x="3" y="3" rx="2" />
+                  <path d="M3 9h18" />
+                  <path d="M9 21V9" />
+                </svg>
+              </div>
+              <h3>Service-Specific Architecture</h3>
+              <p>
+                One dedicated, informative page per service instead of a single crowded homepage. This allows Google to index each offering individually.
+              </p>
+            </div>
+
+            <div className="item">
+              <div className="item-icon">
+                <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
+                  <path d="M13 2 3 14h9l-1 8 10-12h-9l1-8z" />
+                </svg>
+              </div>
+              <h3>Core Web Vitals &amp; Speed</h3>
+              <p>
+                Engineered with clean modern web frameworks to score 90+ on Google PageSpeed Insights, boosting organic rankings and conversions.
+              </p>
+            </div>
+
+            <div className="item">
+              <div className="item-icon">
+                <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
+                  <path d="M22 11.08V12a10 10 0 1 1-5.93-9.14" />
+                  <polyline points="22 4 12 14.01 9 11.01" />
+                </svg>
+              </div>
+              <h3>100% Code &amp; Asset Ownership</h3>
+              <p>
+                You retain complete, unrestricted ownership of your domain, codebase, copy, and visual assets upon project completion.
+              </p>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      {/* ── 3. What is Included ── */}
       <section>
         <div className="wrap">
-          <h2>What is included</h2>
+          <div className="section-head">
+            <p className="kicker">Core Deliverables</p>
+            <h2>What is included in our website design packages</h2>
+            <p className="intro">
+              End-to-end web development with zero templates and zero shortcut builders.
+            </p>
+          </div>
+
           <div className="list">
             {[
-              { title: "Planning and structure", desc: "One page for each service, with a clear way to enquire." },
-              { title: "Design", desc: "Clear layouts made around your business and your customers." },
-              { title: "Mobile and speed", desc: "Built to load quickly on phones and average connections." },
-              { title: "On-page SEO", desc: "Titles, headings, descriptions and structured data built in." },
-              { title: "Handover", desc: "A short guide so you can make simple updates yourself." },
-            ].map((i) => <div className="item" key={i.title}><h3>{i.title}</h3><p>{i.desc}</p></div>)}
+              {
+                title: "UI/UX Planning & Customer Journey Wireframes",
+                desc: "We organize your content structure, navigation hierarchy, and call-to-actions around what your real buyers need to make a decision.",
+              },
+              {
+                title: "Mobile-First Custom Design & Development",
+                desc: "Every layout is custom designed to look polished and load flawlessly across iPhones, Android smartphones, tablets, and desktop displays.",
+              },
+              {
+                title: "Dedicated Landing Pages for Each Service",
+                desc: "We write and build specific pages for each service you offer, targeting the exact search queries nearby customers use on Google.",
+              },
+              {
+                title: "Technical SEO & Schema Markup Integration",
+                desc: "Clean semantic HTML, OpenGraph social sharing meta tags, XML sitemaps, robots.txt, and LocalBusiness schema markup built-in from launch.",
+              },
+              {
+                title: "Instant WhatsApp & Click-to-Call Triggers",
+                desc: "Prominent mobile contact triggers that open WhatsApp with a pre-filled enquiry message or dial your direct business telephone line.",
+              },
+              {
+                title: "Handover, Training & Ongoing Reliability",
+                desc: "We provide complete access credentials, admin documentation, and training so you can make simple text updates whenever you want.",
+              },
+            ].map((i) => (
+              <div className="item" key={i.title}>
+                <div>
+                  <h3>{i.title}</h3>
+                  <p>{i.desc}</p>
+                </div>
+              </div>
+            ))}
           </div>
         </div>
       </section>
 
-      <section>
+      {/* ── 4. Process ── */}
+      <section className="sp-section-alt">
         <div className="wrap">
-          <h2>Who this is for</h2>
-          <p className="intro">New businesses without a website, and established ones whose site is slow, hard to use on a phone or not bringing enquiries.</p>
-        </div>
-      </section>
+          <div className="section-head">
+            <p className="kicker">Build Lifecycle</p>
+            <h2>How we build your high-converting website</h2>
+            <p className="intro">
+              A transparent 4-stage delivery process with fixed timelines and zero guesswork.
+            </p>
+          </div>
 
-      <section>
-        <div className="wrap">
-          <h2>Common questions</h2>
-          <div className="list">
-            <details><summary>How long does a website take?</summary><p>It depends on the size. A small business site usually takes a few weeks, and we agree a timeline before we start.</p></details>
-            <details><summary>Will I own the website?</summary><p>Yes. On full payment you own the final design and content made for you, as set out in our terms.</p></details>
-            <details><summary>Can you handle hosting and the domain?</summary><p>Yes. We can advise on hosting and set up your domain in your own name, so you stay in control.</p></details>
+          <div className="steps-grid">
+            <div className="step-card">
+              <div className="step-num">01</div>
+              <h3 className="step-title">Discovery &amp; Sitemap</h3>
+              <p className="step-desc">
+                We review your services, competitors, and target audience to design a high-converting site architecture.
+              </p>
+            </div>
+
+            <div className="step-card">
+              <div className="step-num">02</div>
+              <h3 className="step-title">Design &amp; Copywriting</h3>
+              <p className="step-desc">
+                We write clear, plain-spoken service copy and design clean UI layouts in our white theme for your review.
+              </p>
+            </div>
+
+            <div className="step-card">
+              <div className="step-num">03</div>
+              <h3 className="step-title">Development &amp; Speed Test</h3>
+              <p className="step-desc">
+                We code your site using modern, fast web standards, hook up analytics, and verify sub-2-second load times.
+              </p>
+            </div>
+
+            <div className="step-card">
+              <div className="step-num">04</div>
+              <h3 className="step-title">Launch &amp; Google Indexing</h3>
+              <p className="step-desc">
+                We launch on your domain, submit your sitemap to Google Search Console, and verify live enquiry forms.
+              </p>
+            </div>
           </div>
         </div>
       </section>
 
+      {/* ── 5. Who This Is For ── */}
+      <section>
+        <div className="wrap">
+          <div className="section-head">
+            <p className="kicker">Who Needs This</p>
+            <h2>Built for businesses ready to upgrade their digital image</h2>
+            <p className="intro">
+              If your current website looks dated, fails on mobile phones, or produces zero enquiries, it is costing you business every single week.
+            </p>
+          </div>
+
+          <ul className="tags">
+            <li>Medical Clinics &amp; Speciality Hospitals</li>
+            <li>Consulting &amp; Corporate Advisory Practices</li>
+            <li>Architectural &amp; Real Estate Firms</li>
+            <li>Premium Coaching &amp; Higher Education Academies</li>
+            <li>Manufacturing &amp; B2B Industrial Suppliers</li>
+            <li>Modern Retailers &amp; Lifestyle Brands</li>
+          </ul>
+        </div>
+      </section>
+
+      {/* ── 6. FAQ Accordion ── */}
+      <section className="sp-section-alt">
+        <div className="wrap">
+          <div className="section-head">
+            <p className="kicker">Frequently Asked Questions</p>
+            <h2>Common questions about website design</h2>
+            <p className="intro">
+              Everything you need to know about timelines, domains, and ownership.
+            </p>
+          </div>
+
+          <div style={{ maxWidth: "860px" }}>
+            <details>
+              <summary>How long does a custom business website take to launch?</summary>
+              <p>
+                A standard 5-to-10 page conversion-focused business website typically takes 2 to 3 weeks from initial discovery to final launch. Larger multi-service or custom web platforms take 4 to 6 weeks. We agree on a firm delivery schedule before commencing work.
+              </p>
+            </details>
+
+            <details>
+              <summary>Will I own the source code, design, and domain?</summary>
+              <p>
+                Yes, absolutely. On project sign-off and final payment, you own 100% of the design, custom code, written content, and assets. We register your domain and hosting in your own company name so you retain total control.
+              </p>
+            </details>
+
+            <details>
+              <summary>Can you redesign my existing website without losing current Google rankings?</summary>
+              <p>
+                Yes. During a redesign, we map all old URLs to the new pages using 301 redirects, preserve established meta titles, and improve page speed, ensuring your existing search rankings remain intact and improve.
+              </p>
+            </details>
+
+            <details>
+              <summary>Will I be able to edit text and add blog articles myself?</summary>
+              <p>
+                Yes. We implement clean, intuitive content management systems (such as headless CMS or simple admin interfaces) and provide a concise video walkthrough so your staff can update contact info, add articles, or post updates easily.
+              </p>
+            </details>
+          </div>
+        </div>
+      </section>
+
+      {/* ── 7. Audit CTA & Related Services ── */}
       <AuditCta />
       <ServiceLinks exclude={["/services/website-design"]} />
     </main>

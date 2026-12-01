@@ -60,8 +60,7 @@ export default function HowWeWorkProcess() {
           <div className={styles.art}>
             <svg
               viewBox="0 0 240 150"
-              role="img"
-              aria-label="A magnifier scanning a profile page"
+              aria-hidden="true"
             >
               <rect
                 className={styles.panel}
@@ -127,8 +126,7 @@ export default function HowWeWorkProcess() {
           <div className={styles.art}>
             <svg
               viewBox="0 0 240 150"
-              role="img"
-              aria-label="A ranked checklist of fixes"
+              aria-hidden="true"
             >
               <rect
                 className={styles.panel}
@@ -140,49 +138,19 @@ export default function HowWeWorkProcess() {
               />
               <g className={styles.row}>
                 <rect className={styles.hot} x="36" y="30" width="22" height="22" rx="6" />
-                <text
-                  x="47"
-                  y="46"
-                  fill="#fff"
-                  fontSize="12"
-                  fontWeight="700"
-                  textAnchor="middle"
-                  fontFamily="Inter, sans-serif"
-                >
-                  1
-                </text>
+                <circle cx="47" cy="41" r="3.5" fill="#fff" />
                 <rect className={styles.ln} x="68" y="36" width="96" height="10" rx="5" />
                 <path className={`${styles.ac} ${styles.tick}`} d="M178 41l6 6 12-13" />
               </g>
               <g className={styles.row}>
                 <rect x="36" y="60" width="22" height="22" rx="6" fill="#3b2a2e" />
-                <text
-                  x="47"
-                  y="76"
-                  fill="#fb7185"
-                  fontSize="12"
-                  fontWeight="700"
-                  textAnchor="middle"
-                  fontFamily="Inter, sans-serif"
-                >
-                  2
-                </text>
+                <circle cx="47" cy="71" r="3.5" fill="#fb7185" />
                 <rect className={styles.ln} x="68" y="66" width="74" height="10" rx="5" />
                 <path className={`${styles.ac} ${styles.tick}`} d="M178 71l6 6 12-13" />
               </g>
               <g className={styles.row}>
                 <rect x="36" y="90" width="22" height="22" rx="6" fill="#3b2a2e" />
-                <text
-                  x="47"
-                  y="106"
-                  fill="#fb7185"
-                  fontSize="12"
-                  fontWeight="700"
-                  textAnchor="middle"
-                  fontFamily="Inter, sans-serif"
-                >
-                  3
-                </text>
+                <circle cx="47" cy="101" r="3.5" fill="#fb7185" />
                 <rect className={styles.ln} x="68" y="96" width="54" height="10" rx="5" />
                 <path className={`${styles.ac} ${styles.tick}`} d="M178 101l6 6 12-13" />
               </g>
@@ -211,8 +179,7 @@ export default function HowWeWorkProcess() {
           <div className={styles.art}>
             <svg
               viewBox="0 0 240 150"
-              role="img"
-              aria-label="WhatsApp style chat so enquiries reach you quickly"
+              aria-hidden="true"
             >
               <rect
                 className={styles.panel}
@@ -269,8 +236,7 @@ export default function HowWeWorkProcess() {
           <div className={styles.art}>
             <svg
               viewBox="0 0 240 150"
-              role="img"
-              aria-label="Monthly enquiries chart trending up"
+              aria-hidden="true"
             >
               <rect
                 className={styles.panel}
