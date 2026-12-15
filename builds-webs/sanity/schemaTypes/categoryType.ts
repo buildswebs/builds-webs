@@ -12,6 +12,15 @@ export const categoryType = defineType({
       validation: (Rule) => Rule.required(),
     }),
     defineField({
+      name: "slug",
+      type: "slug",
+      title: "Slug (URL)",
+      options: {
+        source: "title",
+        maxLength: 64,
+      },
+    }),
+    defineField({
       name: "description",
       type: "text",
       title: "Description",

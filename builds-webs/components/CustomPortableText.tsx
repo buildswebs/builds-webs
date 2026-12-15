@@ -3,6 +3,7 @@ import type { PortableTextBlock } from "next-sanity";
 import Image from "next/image";
 import Link from "next/link";
 import { urlForImage } from "@/sanity/lib/image";
+import { slugifyText } from "@/lib/blogUtils";
 
 const components: PortableTextComponents = {
   types: {
@@ -42,21 +43,31 @@ const components: PortableTextComponents = {
     },
   },
   block: {
-    h2: ({ children }) => (
-      <h2
-        style={{
-          fontSize: "clamp(24px, 3vw, 32px)",
-          marginTop: "48px",
-          marginBottom: "16px",
-          lineHeight: "1.25",
-          color: "var(--foreground, #111111)",
-          fontWeight: 800,
-          letterSpacing: "-0.02em",
-        }}
-      >
-        {children}
-      </h2>
-    ),
+    h2: ({ children, value }) => {
+      const text = Array.isArray(value?.children)
+        ? value.children
+            .map((c) => (typeof (c as { text?: string }).text === "string" ? (c as { text: string }).text : ""))
+            .join("")
+        : "";
+      const id = text ? slugifyText(text) : undefined;
+      return (
+        <h2
+          id={id}
+          style={{
+            fontSize: "clamp(24px, 3vw, 32px)",
+            marginTop: "48px",
+            marginBottom: "16px",
+            lineHeight: "1.25",
+            color: "var(--foreground, #111111)",
+            fontWeight: 800,
+            letterSpacing: "-0.02em",
+            scrollMarginTop: "96px",
+          }}
+        >
+          {children}
+        </h2>
+      );
+    },
     h3: ({ children }) => (
       <h3
         style={{

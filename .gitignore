@@ -1,2 +1,12 @@
 ads_things/
 "Ads Things"/
+
+# env files and secrets
+.env
+.env.*
+*.pem
+*.key
+*.p12
+*.pfx
+*service-account*.json
+*credentials*.json

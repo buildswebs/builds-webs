@@ -1,44 +1,74 @@
 import type { Metadata } from "next";
 import Link from "next/link";
-import Image from "next/image";
 import Breadcrumb from "@/components/Breadcrumb";
 import AuditCta from "@/components/AuditCta";
+import BlogFilterGrid, { type BlogListPost } from "@/components/BlogFilterGrid";
 import { sanityFetch } from "@/sanity/lib/client";
-import { POSTS_QUERY } from "@/sanity/lib/queries";
+import { CATEGORIES_QUERY, POSTS_QUERY } from "@/sanity/lib/queries";
 import { urlForImage, type SanityImageSource } from "@/sanity/lib/image";
+import { slugifyText } from "@/lib/blogUtils";
 
 export const metadata: Metadata = {
-  title: "Blog | Practical SEO & Web Growth Advice | BuildsWebs",
+  title: "Blog | Practical SEO & Web Growth Advice",
   description:
-    "Practical advice on local SEO, Google Business Profile, Google Ads, and digital growth engineering for businesses in India – from the BuildsWebs team.",
+    "Practical advice on local SEO, Google Business Profile, Google Ads, website pricing, and digital growth for businesses in India – from BuildsWebs.",
   alternates: { canonical: "https://www.buildswebs.com/blog" },
 };
 
 export const revalidate = 60;
 
-interface Post {
+interface RawPost {
   _id: string;
   title: string;
   slug: string;
   publishedAt: string;
+  featured?: boolean;
   excerpt?: string;
   mainImage?: SanityImageSource & { alt?: string };
   category?: string;
+  categorySlug?: string;
   author?: string;
+  wordCount?: number;
+}
+
+interface RawCategory {
+  _id: string;
+  title: string;
+  slug?: string;
 }
 
 export default async function BlogPage() {
-  let posts: Post[] = [];
+  let rawPosts: RawPost[] = [];
+  let rawCategories: RawCategory[] = [];
 
   try {
-    posts = await sanityFetch<Post[]>({
-      query: POSTS_QUERY,
-      revalidate: 60,
-    });
+    [rawPosts, rawCategories] = await Promise.all([
+      sanityFetch<RawPost[]>({ query: POSTS_QUERY, revalidate: 60 }),
+      sanityFetch<RawCategory[]>({ query: CATEGORIES_QUERY, revalidate: 60 }),
+    ]);
   } catch (error) {
     console.error("Error fetching posts from Sanity:", error);
-    posts = [];
   }
+
+  const posts: BlogListPost[] = rawPosts.map((p) => ({
+    _id: p._id,
+    title: p.title,
+    slug: p.slug,
+    publishedAt: p.publishedAt,
+    featured: p.featured,
+    excerpt: p.excerpt,
+    imageUrl: urlForImage(p.mainImage)?.width(600).height(380).url(),
+    imageAlt: p.mainImage?.alt || p.title,
+    category: p.category,
+    categorySlug: p.categorySlug || (p.category ? slugifyText(p.category) : undefined),
+    author: p.author,
+    wordCount: p.wordCount,
+  }));
+
+  const categories = rawCategories.map((c) => ({
+    title: c.title,
+    slug: c.slug || slugifyText(c.title),
+  }));
 
   return (
     <main className="sp">
@@ -55,13 +85,13 @@ export default async function BlogPage() {
           <h1>Practical Advice on Growing Your Local Business Online</h1>
           <p className="lead">
             Actionable playbooks on local SEO, Google Business Profile, Google Ads,
-            website conversions, and custom software systems for ambitious businesses
-            across India.
+            website pricing, WhatsApp automation, and custom software systems for
+            ambitious businesses across India.
           </p>
         </div>
       </div>
 
-      {/* ── Articles Grid ── */}
+      {/* ── Articles Grid with Search & Category Filters ── */}
       <section>
         <div className="wrap">
           {posts.length === 0 ? (
@@ -91,123 +121,7 @@ export default async function BlogPage() {
               </Link>
             </div>
           ) : (
-            <div
-              style={{
-                display: "grid",
-                gridTemplateColumns: "repeat(auto-fill, minmax(340px, 1fr))",
-                gap: "28px",
-              }}
-            >
-              {posts.map((post) => (
-                <article
-                  key={post._id}
-                  style={{
-                    border: "1px solid var(--border)",
-                    borderRadius: "12px",
-                    overflow: "hidden",
-                    backgroundColor: "var(--card)",
-                    display: "flex",
-                    flexDirection: "column",
-                    boxShadow: "0 4px 16px rgba(0, 0, 0, 0.04)",
-                    transition: "transform 0.25s ease, border-color 0.2s ease, box-shadow 0.25s ease",
-                  }}
-                  className="item"
-                >
-                  {(() => {
-                    const imgUrl = urlForImage(post.mainImage)?.width(600).height(380).url();
-                    if (!imgUrl) return null;
-                    return (
-                      <Link
-                        href={`/blog/${post.slug}`}
-                        style={{
-                          display: "block",
-                          position: "relative",
-                          height: "220px",
-                          width: "100%",
-                          borderBottom: "1px solid var(--border)",
-                        }}
-                      >
-                        <Image
-                          src={imgUrl}
-                          alt={post.mainImage?.alt || post.title}
-                          fill
-                          sizes="(max-width: 768px) 100vw, 400px"
-                          style={{ objectFit: "cover" }}
-                        />
-                      </Link>
-                    );
-                  })()}
-
-                  <div style={{ padding: "26px", display: "flex", flexDirection: "column", flex: 1 }}>
-                    <div
-                      style={{
-                        display: "flex",
-                        gap: "8px",
-                        fontSize: "12.5px",
-                        fontWeight: 700,
-                        color: "var(--primary)",
-                        marginBottom: "12px",
-                        textTransform: "uppercase",
-                        letterSpacing: "0.05em",
-                      }}
-                    >
-                      {post.category && <span>{post.category}</span>}
-                      {post.category && post.publishedAt && <span>·</span>}
-                      {post.publishedAt && (
-                        <time dateTime={post.publishedAt} style={{ color: "var(--muted-foreground)" }}>
-                          {new Date(post.publishedAt).toLocaleDateString("en-IN", {
-                            year: "numeric",
-                            month: "short",
-                            day: "numeric",
-                          })}
-                        </time>
-                      )}
-                    </div>
-
-                    <h2 style={{ marginBottom: "12px", fontSize: "20px", lineHeight: 1.35, fontWeight: 700 }}>
-                      <Link
-                        href={`/blog/${post.slug}`}
-                        style={{ color: "var(--foreground)", textDecoration: "none" }}
-                      >
-                        {post.title}
-                      </Link>
-                    </h2>
-
-                    {post.excerpt && (
-                      <p
-                        style={{
-                          color: "var(--muted-foreground)",
-                          fontSize: "14.5px",
-                          lineHeight: "1.65",
-                          flex: 1,
-                          marginBottom: "20px",
-                        }}
-                      >
-                        {post.excerpt}
-                      </p>
-                    )}
-
-                    <div style={{ marginTop: "auto", paddingTop: "16px", borderTop: "1px solid var(--border)" }}>
-                      <Link
-                        href={`/blog/${post.slug}`}
-                        style={{
-                          color: "var(--primary)",
-                          fontSize: "14px",
-                          fontWeight: 700,
-                          textDecoration: "none",
-                          display: "inline-flex",
-                          alignItems: "center",
-                          gap: "6px",
-                        }}
-                      >
-                        <span>Read article</span>
-                        <span aria-hidden="true">→</span>
-                      </Link>
-                    </div>
-                  </div>
-                </article>
-              ))}
-            </div>
+            <BlogFilterGrid posts={posts} categories={categories} />
           )}
         </div>
       </section>

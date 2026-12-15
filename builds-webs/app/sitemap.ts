@@ -1,6 +1,7 @@
 import type { MetadataRoute } from "next";
 import { sanityFetch } from "@/sanity/lib/client";
-import { POST_SLUGS_QUERY } from "@/sanity/lib/queries";
+import { CATEGORIES_QUERY, POST_SLUGS_QUERY } from "@/sanity/lib/queries";
+import { slugifyText } from "@/lib/blogUtils";
 
 export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
   const base = "https://www.buildswebs.com";
@@ -44,21 +45,32 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
   ];
 
   try {
-    const posts = await sanityFetch<{ slug: string }[]>({
-      query: POST_SLUGS_QUERY,
-      revalidate: 60,
-    });
+    const [posts, categories] = await Promise.all([
+      sanityFetch<{ slug: string; publishedAt?: string; updatedAt?: string }[]>({
+        query: POST_SLUGS_QUERY,
+        revalidate: 60,
+      }),
+      sanityFetch<{ title: string; slug?: string }[]>({
+        query: CATEGORIES_QUERY,
+        revalidate: 60,
+      }),
+    ]);
 
-    const postRoutes: MetadataRoute.Sitemap = posts.map(
-      (p: { slug: string }) => ({
-        url: `${base}/blog/${p.slug}`,
-        lastModified: now,
-        changeFrequency: "weekly",
-        priority: 0.7,
-      })
-    );
+    const categoryRoutes: MetadataRoute.Sitemap = categories.map((c) => ({
+      url: `${base}/blog/category/${c.slug || slugifyText(c.title)}`,
+      lastModified: now,
+      changeFrequency: "weekly",
+      priority: 0.6,
+    }));
 
-    return [...staticRoutes, ...postRoutes];
+    const postRoutes: MetadataRoute.Sitemap = posts.map((p) => ({
+      url: `${base}/blog/${p.slug}`,
+      lastModified: p.updatedAt ? new Date(p.updatedAt) : p.publishedAt ? new Date(p.publishedAt) : now,
+      changeFrequency: "weekly",
+      priority: 0.7,
+    }));
+
+    return [...staticRoutes, ...categoryRoutes, ...postRoutes];
   } catch (err) {
     console.error("Error fetching blog posts for sitemap:", err);
     return staticRoutes;

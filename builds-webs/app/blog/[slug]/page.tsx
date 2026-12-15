@@ -1,13 +1,22 @@
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 import Image from "next/image";
+import Link from "next/link";
 import type { PortableTextBlock } from "next-sanity";
 import Breadcrumb from "@/components/Breadcrumb";
 import AuditCta from "@/components/AuditCta";
 import CustomPortableText from "@/components/CustomPortableText";
+import BlogAnalytics from "@/components/BlogAnalytics";
 import { sanityFetch } from "@/sanity/lib/client";
-import { POST_QUERY, POST_SLUGS_QUERY } from "@/sanity/lib/queries";
+import { POST_QUERY, POST_SLUGS_QUERY, RELATED_POSTS_QUERY } from "@/sanity/lib/queries";
 import { urlForImage, type SanityImageSource } from "@/sanity/lib/image";
+import {
+  estimateReadingTimeFromBlocks,
+  extractTocHeadings,
+  inferServiceFromCategory,
+  SERVICE_METADATA_MAP,
+  slugifyText,
+} from "@/lib/blogUtils";
 
 interface Props {
   params: Promise<{ slug: string }>;
@@ -18,17 +27,34 @@ interface BlogPost {
   title: string;
   slug: string;
   publishedAt: string;
+  updatedAt?: string;
   excerpt?: string;
   mainImage?: SanityImageSource & { alt?: string };
   body?: PortableTextBlock[];
   seoTitle?: string;
   seoDescription?: string;
   seoKeywords?: string[];
+  primaryKeyword?: string;
+  canonicalUrl?: string;
+  relatedServices?: string[];
+  ctaHeading?: string;
+  ctaBody?: string;
+  tags?: string[];
   category?: string;
+  categorySlug?: string;
   author?: {
     name?: string;
     image?: SanityImageSource;
   };
+}
+
+interface RelatedPost {
+  _id: string;
+  title: string;
+  slug: string;
+  publishedAt: string;
+  excerpt?: string;
+  category?: string;
 }
 
 export const revalidate = 60;
@@ -68,6 +94,7 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
     post.seoKeywords && post.seoKeywords.length > 0
       ? post.seoKeywords
       : undefined;
+  const canonical = post.canonicalUrl || `https://www.buildswebs.com/blog/${slug}`;
 
   const ogImageUrl = urlForImage(post.mainImage)?.width(1200).height(630).url();
   const ogImages = ogImageUrl
@@ -86,14 +113,15 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
     description: metaDescription,
     keywords,
     alternates: {
-      canonical: `https://www.buildswebs.com/blog/${slug}`,
+      canonical,
     },
     openGraph: {
       title: `${metaTitle} | BuildsWebs`,
       description: metaDescription,
-      url: `https://www.buildswebs.com/blog/${slug}`,
+      url: canonical,
       type: "article",
       publishedTime: post.publishedAt,
+      modifiedTime: post.updatedAt || post.publishedAt,
       images: ogImages,
     },
   };
@@ -101,10 +129,12 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
 
 export default async function BlogPostPage({ params }: Props) {
   const { slug } = await params;
-  const post = await sanityFetch<BlogPost | null>({
-    query: POST_QUERY,
-    params: { slug },
-  });
+  const [post, relatedPosts] = await Promise.all([
+    sanityFetch<BlogPost | null>({ query: POST_QUERY, params: { slug } }),
+    sanityFetch<RelatedPost[]>({ query: RELATED_POSTS_QUERY, params: { slug } }).catch(
+      () => [] as RelatedPost[]
+    ),
+  ]);
 
   if (!post) {
     notFound();
@@ -112,48 +142,126 @@ export default async function BlogPostPage({ params }: Props) {
 
   const headline = post.seoTitle || post.title;
   const description = post.seoDescription || post.excerpt;
+  const canonical = post.canonicalUrl || `https://www.buildswebs.com/blog/${slug}`;
   const postImageUrl = urlForImage(post.mainImage)?.width(1200).height(700).url();
+  const readingMins = estimateReadingTimeFromBlocks(post.body);
+  const tocHeadings = extractTocHeadings(post.body);
+  const categorySlug =
+    post.categorySlug || (post.category ? slugifyText(post.category) : undefined);
+
+  const primaryServicePath =
+    post.relatedServices && post.relatedServices.length > 0
+      ? post.relatedServices[0]
+      : inferServiceFromCategory(post.category);
+  const serviceInfo =
+    SERVICE_METADATA_MAP[primaryServicePath] ||
+    SERVICE_METADATA_MAP["/services/website-design"];
+
+  const relatedServicePaths =
+    post.relatedServices && post.relatedServices.length > 0
+      ? post.relatedServices
+      : [primaryServicePath, "/free-audit"];
 
   return (
     <article className="sp">
-      {/* Schema.org BlogPosting metadata */}
+      <BlogAnalytics slug={slug} category={post.category} />
+
+      {/* Schema.org BlogPosting + BreadcrumbList */}
       <script
         type="application/ld+json"
         dangerouslySetInnerHTML={{
           __html: JSON.stringify({
             "@context": "https://schema.org",
-            "@type": "BlogPosting",
-            headline,
-            description,
-            keywords: post.seoKeywords?.join(", "),
-            datePublished: post.publishedAt,
-            url: `https://www.buildswebs.com/blog/${slug}`,
-            image: postImageUrl || undefined,
-            author: {
-              "@type": "Person",
-              name: post.author?.name || "BuildsWebs Team",
-            },
-            publisher: {
-              "@type": "Organization",
-              name: "BuildsWebs",
-              url: "https://www.buildswebs.com",
-            },
+            "@graph": [
+              {
+                "@type": "BlogPosting",
+                headline,
+                description,
+                keywords: post.seoKeywords?.join(", "),
+                datePublished: post.publishedAt,
+                dateModified: post.updatedAt || post.publishedAt,
+                mainEntityOfPage: {
+                  "@type": "WebPage",
+                  "@id": canonical,
+                },
+                url: canonical,
+                image: postImageUrl || "https://www.buildswebs.com/logo.png",
+                author: {
+                  "@type": "Person",
+                  name: post.author?.name || "BuildsWebs Team",
+                },
+                publisher: {
+                  "@type": "Organization",
+                  "@id": "https://www.buildswebs.com/#organization",
+                  name: "BuildsWebs",
+                  url: "https://www.buildswebs.com",
+                  logo: {
+                    "@type": "ImageObject",
+                    url: "https://www.buildswebs.com/logo.png",
+                  },
+                },
+              },
+              {
+                "@type": "BreadcrumbList",
+                itemListElement: [
+                  {
+                    "@type": "ListItem",
+                    position: 1,
+                    name: "Home",
+                    item: "https://www.buildswebs.com/",
+                  },
+                  {
+                    "@type": "ListItem",
+                    position: 2,
+                    name: "Blog",
+                    item: "https://www.buildswebs.com/blog",
+                  },
+                  ...(post.category && categorySlug
+                    ? [
+                        {
+                          "@type": "ListItem",
+                          position: 3,
+                          name: post.category,
+                          item: `https://www.buildswebs.com/blog/category/${categorySlug}`,
+                        },
+                        {
+                          "@type": "ListItem",
+                          position: 4,
+                          name: post.title,
+                          item: canonical,
+                        },
+                      ]
+                    : [
+                        {
+                          "@type": "ListItem",
+                          position: 3,
+                          name: post.title,
+                          item: canonical,
+                        },
+                      ]),
+                ],
+              },
+            ],
           }),
         }}
       />
 
       <div className="sp-hero">
-        <div className="wrap" style={{ maxWidth: "800px" }}>
+        <div className="wrap" style={{ maxWidth: "820px" }}>
           <Breadcrumb
             crumbs={[
               { label: "Home", href: "/" },
               { label: "Blog", href: "/blog" },
+              ...(post.category && categorySlug
+                ? [{ label: post.category, href: `/blog/category/${categorySlug}` }]
+                : []),
               { label: post.title },
             ]}
           />
           <div
             style={{
               display: "flex",
+              flexWrap: "wrap",
               gap: "10px",
               fontSize: "13.5px",
               fontWeight: 700,
@@ -163,7 +271,11 @@ export default async function BlogPostPage({ params }: Props) {
               letterSpacing: "0.04em",
             }}
           >
-            {post.category && <span>{post.category}</span>}
+            {post.category && categorySlug && (
+              <Link href={`/blog/category/${categorySlug}`} style={{ color: "var(--primary)", textDecoration: "none" }}>
+                {post.category}
+              </Link>
+            )}
             {post.category && post.publishedAt && <span>·</span>}
             {post.publishedAt && (
               <time dateTime={post.publishedAt} style={{ color: "var(--muted-foreground)", fontWeight: 500 }}>
@@ -174,22 +286,39 @@ export default async function BlogPostPage({ params }: Props) {
                 })}
               </time>
             )}
+            <span style={{ color: "var(--muted-foreground)", fontWeight: 500 }}>
+              · {readingMins} min read
+            </span>
           </div>
           <h1>{post.title}</h1>
           {post.excerpt && <p className="lead">{post.excerpt}</p>}
 
-          {post.author?.name && (
-            <p style={{ marginTop: "16px", fontSize: "14.5px", color: "var(--muted-foreground)" }}>
-              Written by <strong style={{ color: "var(--foreground)" }}>{post.author.name}</strong>
-            </p>
-          )}
+          <div style={{ display: "flex", flexWrap: "wrap", gap: "16px", marginTop: "16px", fontSize: "14.5px", color: "var(--muted-foreground)" }}>
+            {post.author?.name && (
+              <span>
+                Written by <strong style={{ color: "var(--foreground)" }}>{post.author.name}</strong>
+              </span>
+            )}
+            {post.updatedAt && (
+              <span>
+                Updated{" "}
+                <time dateTime={post.updatedAt}>
+                  {new Date(post.updatedAt).toLocaleDateString("en-IN", {
+                    year: "numeric",
+                    month: "short",
+                    day: "numeric",
+                  })}
+                </time>
+              </span>
+            )}
+          </div>
         </div>
       </div>
 
-      <section style={{ borderTop: "none", padding: "48px 0 80px" }}>
-        <div className="wrap" style={{ maxWidth: "800px" }}>
+      <section style={{ borderTop: "none", padding: "48px 0 64px" }}>
+        <div className="wrap" style={{ maxWidth: "820px" }}>
           {postImageUrl && (
-            <div style={{ position: "relative", width: "100%", height: "420px", marginBottom: "40px", borderRadius: "8px", overflow: "hidden", border: "1px solid var(--line)" }}>
+            <div style={{ position: "relative", width: "100%", height: "420px", marginBottom: "36px", borderRadius: "8px", overflow: "hidden", border: "1px solid var(--line)" }}>
               <Image
                 src={postImageUrl}
                 alt={post.mainImage?.alt || post.title}
@@ -200,17 +329,84 @@ export default async function BlogPostPage({ params }: Props) {
             </div>
           )}
 
+          {/* Table of Contents for longer articles (3+ H2s) */}
+          {tocHeadings.length >= 3 && (
+            <nav
+              aria-label="Table of Contents"
+              style={{
+                backgroundColor: "var(--muted)",
+                border: "1px solid var(--border)",
+                borderRadius: "10px",
+                padding: "20px 24px",
+                marginBottom: "36px",
+              }}
+            >
+              <p style={{ fontSize: "14px", fontWeight: 700, color: "var(--foreground)", marginBottom: "10px", textTransform: "uppercase", letterSpacing: "0.04em" }}>
+                In this guide
+              </p>
+              <ol style={{ margin: "0 0 0 20px", display: "flex", flexDirection: "column", gap: "6px" }}>
+                {tocHeadings.map((h) => (
+                  <li key={h.id} style={{ fontSize: "15px", color: "var(--foreground)" }}>
+                    <a href={`#${h.id}`} style={{ color: "var(--primary)", textDecoration: "none", fontWeight: 500 }}>
+                      {h.text}
+                    </a>
+                  </li>
+                ))}
+              </ol>
+            </nav>
+          )}
+
           {post.body && (
             <div className="post-body">
               <CustomPortableText value={post.body} />
+            </div>
+          )}
+
+          {/* Related Service Links */}
+          <div style={{ marginTop: "48px", paddingTop: "28px", borderTop: "1px solid var(--border)" }}>
+            <h2 style={{ fontSize: "20px", fontWeight: 700, color: "var(--foreground)", marginBottom: "14px" }}>
+              Related BuildsWebs Services
+            </h2>
+            <ul className="tags">
+              {relatedServicePaths.map((path) => {
+                const info = SERVICE_METADATA_MAP[path];
+                return (
+                  <li key={path}>
+                    <Link href={path}>
+                      {info ? info.label : path === "/free-audit" ? "Request a Free Digital Audit" : path}
+                    </Link>
+                  </li>
+                );
+              })}
+            </ul>
+          </div>
+
+          {/* Related Articles */}
+          {relatedPosts.length > 0 && (
+            <div style={{ marginTop: "40px", paddingTop: "28px", borderTop: "1px solid var(--border)" }}>
+              <h2 style={{ fontSize: "20px", fontWeight: 700, color: "var(--foreground)", marginBottom: "16px" }}>
+                Related Articles
+              </h2>
+              <div className="list">
+                {relatedPosts.map((rp) => (
+                  <div className="item" key={rp._id}>
+                    <h3 style={{ fontSize: "17px", marginBottom: "6px" }}>
+                      <Link href={`/blog/${rp.slug}`}>{rp.title}</Link>
+                    </h3>
+                    {rp.excerpt && (
+                      <p style={{ fontSize: "14px", color: "var(--muted-foreground)" }}>{rp.excerpt}</p>
+                    )}
+                  </div>
+                ))}
+              </div>
             </div>
           )}
         </div>
       </section>
 
       <AuditCta
-        heading="Need help ranking your business on Google?"
-        body="Ask for a free audit of your website, Google Business Profile, and local search rankings across your city."
+        heading={post.ctaHeading || serviceInfo.ctaHeading}
+        body={post.ctaBody || serviceInfo.ctaBody}
       />
     </article>
   );
