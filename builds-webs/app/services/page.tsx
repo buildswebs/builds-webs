@@ -26,6 +26,11 @@ const services = [
     desc: "Search campaigns aimed at enquiries, with a monthly spending cap that you set.",
   },
   {
+    href: "/services/meta-ads",
+    label: "Meta Ads",
+    desc: "Instagram and Facebook lead campaigns with Click-to-WhatsApp and local radius targeting.",
+  },
+  {
     href: "/services/website-design",
     label: "Website design",
     desc: "Fast, mobile-first websites designed to get a visitor to call or message you.",
@@ -36,9 +41,19 @@ const services = [
     desc: "Quick replies, lead capture and follow-up on the number your customers already use.",
   },
   {
+    href: "/services/ai-automation",
+    label: "Workflow & AI automation",
+    desc: "Automated WhatsApp lead replies, Google Sheets & CRM updates, UPI payment reminders, and scheduled KPI reports.",
+  },
+  {
     href: "/services/ecommerce-development",
     label: "E-commerce development",
     desc: "Online stores with payments, product management and order handling.",
+  },
+  {
+    href: "/services/mobile-app-development",
+    label: "Mobile app development",
+    desc: "Android, iOS, and Progressive Web Apps for customer bookings, student portals, and field-staff operations.",
   },
   {
     href: "/services/custom-software",

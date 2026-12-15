@@ -4,9 +4,12 @@ const ALL_SERVICES = [
   { href: "/services/local-seo", label: "Local SEO" },
   { href: "/services/google-business-profile", label: "Google Business Profile" },
   { href: "/services/google-ads", label: "Google Ads" },
+  { href: "/services/meta-ads", label: "Meta Ads" },
   { href: "/services/whatsapp-automation", label: "WhatsApp automation" },
+  { href: "/services/ai-automation", label: "AI & workflow automation" },
   { href: "/services/website-design", label: "Website design" },
   { href: "/services/ecommerce-development", label: "E-commerce development" },
+  { href: "/services/mobile-app-development", label: "Mobile app development" },
   { href: "/services/custom-software", label: "Custom software engineering" },
 ];
 

@@ -90,7 +90,7 @@ export default function Footer() {
                 <Link href="/services/google-ads">Google Ads</Link>
               </li>
               <li>
-                <Link href="/services/google-ads">Meta Ads</Link>
+                <Link href="/services/meta-ads">Meta Ads</Link>
               </li>
               <li>
                 <Link href="/services/whatsapp-automation">WhatsApp Marketing</Link>
@@ -116,6 +116,12 @@ export default function Footer() {
               </li>
               <li>
                 <Link href="/services/custom-software">CRM Systems</Link>
+              </li>
+              <li>
+                <Link href="/services/mobile-app-development">Mobile App Development</Link>
+              </li>
+              <li>
+                <Link href="/services/ai-automation">AI &amp; Workflow Automation</Link>
               </li>
               <li>
                 <Link href="/services/custom-software" className={styles.highlightLink}>

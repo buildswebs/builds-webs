@@ -21,6 +21,17 @@ export const metadata: Metadata = {
   alternates: {
     canonical: "https://www.buildswebs.com/",
   },
+  robots: {
+    index: true,
+    follow: true,
+    googleBot: {
+      index: true,
+      follow: true,
+      "max-snippet": -1,
+      "max-image-preview": "large",
+      "max-video-preview": -1,
+    },
+  },
   icons: {
     icon: [
       { url: "/favicon.png?v=2", type: "image/png", sizes: "512x512" },
@@ -52,13 +63,39 @@ export default function RootLayout({
               "@context": "https://schema.org",
               "@graph": [
                 {
+                  "@type": "WebSite",
+                  "@id": "https://www.buildswebs.com/#website",
+                  url: "https://www.buildswebs.com/",
+                  name: "BuildsWebs",
+                  description:
+                    "Digital growth, local SEO, Google Ads, WhatsApp automation, and custom web engineering agency in Greater Noida serving businesses across India.",
+                  publisher: {
+                    "@id": "https://www.buildswebs.com/#organization"
+                  }
+                },
+                {
                   "@type": "Organization",
                   "@id": "https://www.buildswebs.com/#organization",
                   name: "BuildsWebs",
                   url: "https://www.buildswebs.com/",
                   logo: "https://www.buildswebs.com/logo.png",
+                  description:
+                    "BuildsWebs is a digital growth and web engineering agency in Greater Noida, India helping local businesses rank on Google Search and Maps and convert searches into enquiries.",
                   telephone: "+91-8287593102",
                   email: "buildswebssolutions@gmail.com",
+                  knowsAbout: [
+                    "Local SEO",
+                    "Google Business Profile Optimization",
+                    "Google Maps Ranking",
+                    "Google Ads Management",
+                    "Meta Ads Management",
+                    "WhatsApp Business Automation",
+                    "Workflow and AI Automation",
+                    "Website Design and Development",
+                    "E-commerce Development",
+                    "Mobile App Development",
+                    "Custom Software Engineering"
+                  ],
                   sameAs: [
                     "https://www.linkedin.com/in/builds-webs-576548451/",
                     "https://www.instagram.com/buildswebsdotcom/"
@@ -69,14 +106,16 @@ export default function RootLayout({
                   "@id": "https://www.buildswebs.com/#localbusiness",
                   name: "BuildsWebs",
                   url: "https://www.buildswebs.com/",
+                  description:
+                    "Digital growth agency in Greater Noida offering Local SEO, Google Business Profile optimization, Google Ads, WhatsApp automation, fast websites, and custom software across India.",
                   telephone: "+91-8287593102",
                   priceRange: "₹₹",
                   image: "https://www.buildswebs.com/logo.png",
                   areaServed: [
+                    { "@type": "Country", name: "India" },
                     { "@type": "City", name: "Greater Noida" },
                     { "@type": "City", name: "Noida" },
-                    { "@type": "AdministrativeArea", name: "Delhi NCR" },
-                    { "@type": "Country", name: "IN" }
+                    { "@type": "AdministrativeArea", name: "Delhi NCR" }
                   ],
                   address: {
                     "@type": "PostalAddress",
@@ -92,16 +131,48 @@ export default function RootLayout({
                         "@type": "Offer",
                         itemOffered: {
                           "@type": "Service",
-                          name: "Custom Software Engineering Services",
-                          url: "https://www.buildswebs.com/services/custom-software"
+                          name: "Local SEO & Google Business Profile Optimization",
+                          url: "https://www.buildswebs.com/services/local-seo"
                         }
                       },
                       {
                         "@type": "Offer",
                         itemOffered: {
                           "@type": "Service",
-                          name: "Local SEO & Google Business Profile Optimization",
-                          url: "https://www.buildswebs.com/services/local-seo"
+                          name: "Google Business Profile & Maps Ranking",
+                          url: "https://www.buildswebs.com/services/google-business-profile"
+                        }
+                      },
+                      {
+                        "@type": "Offer",
+                        itemOffered: {
+                          "@type": "Service",
+                          name: "Google Ads Management",
+                          url: "https://www.buildswebs.com/services/google-ads"
+                        }
+                      },
+                      {
+                        "@type": "Offer",
+                        itemOffered: {
+                          "@type": "Service",
+                          name: "Meta Ads (Instagram & Facebook) Management",
+                          url: "https://www.buildswebs.com/services/meta-ads"
+                        }
+                      },
+                      {
+                        "@type": "Offer",
+                        itemOffered: {
+                          "@type": "Service",
+                          name: "WhatsApp Business Automation",
+                          url: "https://www.buildswebs.com/services/whatsapp-automation"
+                        }
+                      },
+                      {
+                        "@type": "Offer",
+                        itemOffered: {
+                          "@type": "Service",
+                          name: "Workflow & AI Automation (WhatsApp Lead Replies, CRM Sync & Automated Reporting)",
+                          url: "https://www.buildswebs.com/services/ai-automation"
                         }
                       },
                       {
@@ -116,8 +187,24 @@ export default function RootLayout({
                         "@type": "Offer",
                         itemOffered: {
                           "@type": "Service",
-                          name: "Google Ads Management",
-                          url: "https://www.buildswebs.com/services/google-ads"
+                          name: "E-commerce Store Development",
+                          url: "https://www.buildswebs.com/services/ecommerce-development"
+                        }
+                      },
+                      {
+                        "@type": "Offer",
+                        itemOffered: {
+                          "@type": "Service",
+                          name: "Mobile App Development (Android, iOS & PWAs)",
+                          url: "https://www.buildswebs.com/services/mobile-app-development"
+                        }
+                      },
+                      {
+                        "@type": "Offer",
+                        itemOffered: {
+                          "@type": "Service",
+                          name: "Custom Software Engineering Services",
+                          url: "https://www.buildswebs.com/services/custom-software"
                         }
                       }
                     ]

@@ -2,13 +2,37 @@ import type { Metadata } from "next";
 import AuditCta from "@/components/AuditCta";
 import Breadcrumb from "@/components/Breadcrumb";
 import ServiceLinks from "@/components/ServiceLinks";
+import ServiceSchema from "@/components/ServiceSchema";
 
 export const metadata: Metadata = {
-  title: "Local SEO Services India | Rank in Top 3 Google Map Results",
+  title: "SEO Services & Local SEO Agency India",
   description:
-    "Dominate local Google search and Google Maps in your area. We help Indian businesses capture nearby high-intent buyers, drive phone calls, and increase footfall with proven local SEO.",
+    "SEO services and local SEO for Indian businesses. Rank higher on Google Search and Google Maps to capture nearby calls and enquiries. Free audit.",
   alternates: { canonical: "https://www.buildswebs.com/services/local-seo" },
 };
+
+const LOCAL_SEO_FAQS = [
+  {
+    question: "How long does it take to see results from local SEO?",
+    answer:
+      "In most competitive markets across India, noticeable rank improvements and call growth typically take between 60 to 90 days depending on starting authority, category competition, and citation accuracy.",
+  },
+  {
+    question: "Do I need a website, or is a Google Business Profile enough?",
+    answer:
+      "While a verified Google Business Profile can get you into the map pack, having a fast, well-structured website significantly boosts your Map ranking authority.",
+  },
+  {
+    question: "What is NAP consistency and why does it matter?",
+    answer:
+      "NAP stands for Name, Address, and Phone number. Conflicting addresses or outdated phone numbers across directories reduce Google's confidence in your business location and suppress rankings.",
+  },
+  {
+    question: "Do you work with businesses outside Greater Noida and Delhi NCR?",
+    answer:
+      "Yes. While our headquarters are in Greater Noida, we run local SEO campaigns for clinics, academies, retailers, and service providers across all major cities in India.",
+  },
+];
 
 const WA_URL =
   "https://wa.me/918287593102?text=Hi%2C%20I%20would%20like%20a%20free%20local%20SEO%20audit%20for%20my%20business.";
@@ -17,6 +41,13 @@ const CALL_URL = "tel:+918287593102";
 export default function LocalSeoPage() {
   return (
     <main className="sp">
+      <ServiceSchema
+        name="SEO Services & Local SEO Agency India"
+        serviceType="Local SEO & Search Engine Optimization"
+        description="SEO services and local SEO for Indian businesses to rank higher on Google Search and Google Maps and capture nearby calls and enquiries."
+        url="https://www.buildswebs.com/services/local-seo"
+        faqs={LOCAL_SEO_FAQS}
+      />
       {/* ── 1. Hero Section ── */}
       <div className="sp-hero">
         <div className="wrap">
@@ -240,8 +271,41 @@ export default function LocalSeoPage() {
         </div>
       </section>
 
-      {/* ── 6. FAQ Accordion ── */}
+      {/* ── 5.5 How Pricing Works ── */}
       <section className="sp-section-alt">
+        <div className="wrap">
+          <div className="section-head">
+            <p className="kicker">How Pricing Works</p>
+            <h2>Monthly local SEO retainers with zero lock-in</h2>
+            <p className="intro">
+              Local SEO pricing depends on city competition, how many service pages or locations you want to rank, and the current condition of your website and citations.
+            </p>
+          </div>
+          <div className="list">
+            <div className="item">
+              <h3>Single-Location Local Business</h3>
+              <p>
+                Covers Google Business Profile optimization, NAP citation cleanup, core service pages, and monthly call/ranking tracking.
+              </p>
+            </div>
+            <div className="item">
+              <h3>Multi-City or High-Competition Niches</h3>
+              <p>
+                Adds dedicated city/area landing pages, technical schema expansion, and ongoing content &amp; review workflows.
+              </p>
+            </div>
+            <div className="item">
+              <h3>Free Initial Audit First</h3>
+              <p>
+                We inspect your current rankings and competitors before quoting, and share a written list of fixes upfront.
+              </p>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      {/* ── 6. FAQ Accordion ── */}
+      <section>
         <div className="wrap">
           <div className="section-head">
             <p className="kicker">Frequently Asked Questions</p>

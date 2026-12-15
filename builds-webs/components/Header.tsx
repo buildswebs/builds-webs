@@ -159,7 +159,7 @@ export default function Header() {
                   <strong>Google Ads</strong>
                   <span>High-intent search campaigns for enquiries</span>
                 </Link>
-                <Link href="/services/google-ads" className={styles.ddItem} onClick={closeAll}>
+                <Link href="/services/meta-ads" className={styles.ddItem} onClick={closeAll}>
                   <strong>Meta Ads</strong>
                   <span>Targeted Instagram &amp; Facebook lead funnels</span>
                 </Link>
@@ -457,7 +457,7 @@ export default function Header() {
                         <p>High-ROI search campaigns</p>
                       </div>
                     </Link>
-                    <Link href="/services/google-ads" onClick={closeAll}>
+                    <Link href="/services/meta-ads" onClick={closeAll}>
                       <span className={styles.subLinkDot} />
                       <div>
                         <strong>Meta Ads</strong>

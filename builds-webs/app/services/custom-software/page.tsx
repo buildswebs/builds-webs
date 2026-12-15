@@ -5,14 +5,14 @@ import ServiceLinks from "@/components/ServiceLinks";
 import styles from "./page.module.css";
 
 export const metadata: Metadata = {
-  title: "Custom Software Engineering Services India | Bespoke Web Systems",
+  title: "Custom Software & CRM Development India",
   description:
-    "Engineering robust custom software engineering services in India: bespoke full-stack web applications, microservices, cloud SaaS, admin portals, and workflow automation.",
+    "Custom software, admin dashboards, and CRM development for Indian businesses. Replace messy spreadsheets with tailored web systems. Free audit.",
   alternates: { canonical: "https://www.buildswebs.com/services/custom-software" },
   openGraph: {
-    title: "Custom Software Engineering Services in India | BuildsWebs",
+    title: "Custom Software & CRM Development India",
     description:
-      "Enterprise-grade custom software engineering services, web software architecture, internal portals, and bespoke SaaS platforms built for ambitious businesses in India.",
+      "Custom software, admin dashboards, and CRM development for Indian businesses. Replace messy spreadsheets with tailored web systems. Free audit.",
     url: "https://www.buildswebs.com/services/custom-software",
     type: "website",
   },
@@ -389,6 +389,39 @@ export default function CustomSoftwarePage() {
                 <p>{i.desc}</p>
               </div>
             ))}
+          </div>
+        </div>
+      </section>
+
+      {/* ── How Pricing Works ── */}
+      <section className="sp-section-alt">
+        <div className="wrap">
+          <div className="section-head">
+            <p className="kicker">How Pricing Works</p>
+            <h2>Milestone-based pricing aligned to business scope</h2>
+            <p className="intro">
+              Custom software and CRM pricing depends on user roles, database complexity, and third-party APIs (WhatsApp, Razorpay, GST invoicing, or ERP sync). We start with a written scope before writing code.
+            </p>
+          </div>
+          <div className="list">
+            <div className="item">
+              <h3>1. Focused MVP / Internal Tool</h3>
+              <p>
+                A lean first version covering your core workflow (lead CRM, booking portal, or staff dashboard) so your team can start using it within weeks.
+              </p>
+            </div>
+            <div className="item">
+              <h3>2. Full Multi-Role Web System</h3>
+              <p>
+                Expanded portals with role-based permissions, automated WhatsApp/payment triggers, reporting hubs, and multi-branch support.
+              </p>
+            </div>
+            <div className="item">
+              <h3>3. Zero Vendor Lock-In</h3>
+              <p>
+                Fixed milestone billing with 100% source code and IP ownership—no recurring per-seat SaaS license fees.
+              </p>
+            </div>
           </div>
         </div>
       </section>

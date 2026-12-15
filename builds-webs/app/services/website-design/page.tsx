@@ -1,14 +1,39 @@
 import type { Metadata } from "next";
+import Link from "next/link";
 import AuditCta from "@/components/AuditCta";
 import Breadcrumb from "@/components/Breadcrumb";
 import ServiceLinks from "@/components/ServiceLinks";
+import ServiceSchema from "@/components/ServiceSchema";
 
 export const metadata: Metadata = {
-  title: "Website Design & Development India | BuildsWebs",
+  title: "Website Development Company in India",
   description:
-    "Fast, conversion-focused, mobile-first website design for Indian businesses. Built with clean code, dedicated service pages, and built-in local SEO to turn visitors into enquiries.",
+    "Fast, mobile-first website development for Indian businesses. Dedicated service pages, local SEO, and WhatsApp lead capture. Get a free audit.",
   alternates: { canonical: "https://www.buildswebs.com/services/website-design" },
 };
+
+const WEB_FAQS = [
+  {
+    question: "How long does a custom business website take to launch?",
+    answer:
+      "A standard 5-to-10 page conversion-focused business website typically takes 2 to 3 weeks from initial discovery to final launch. Larger multi-service or custom web platforms take 4 to 6 weeks.",
+  },
+  {
+    question: "Will I own the source code, design, and domain?",
+    answer:
+      "Yes, absolutely. On project sign-off and final payment, you own 100% of the design, custom code, written content, and assets. We register your domain and hosting in your own company name.",
+  },
+  {
+    question: "Can you redesign my existing website without losing current Google rankings?",
+    answer:
+      "Yes. During a redesign, we map all old URLs to the new pages using 301 redirects, preserve established meta titles, and improve page speed so your search rankings remain intact and improve.",
+  },
+  {
+    question: "Will I be able to edit text and add blog articles myself?",
+    answer:
+      "Yes. We implement clean content management systems (such as headless CMS or simple admin interfaces) and provide a concise walkthrough so your staff can update info or post articles easily.",
+  },
+];
 
 const WA_URL =
   "https://wa.me/918287593102?text=Hi%2C%20I%20would%20like%20to%20discuss%20a%20website%20design%20project%20for%20my%20business.";
@@ -17,6 +42,13 @@ const CALL_URL = "tel:+918287593102";
 export default function WebsiteDesignPage() {
   return (
     <main className="sp">
+      <ServiceSchema
+        name="Website Development Company in India"
+        serviceType="Website Design & Development"
+        description="Fast, mobile-first website development for Indian businesses with dedicated service pages, local SEO, and WhatsApp lead capture."
+        url="https://www.buildswebs.com/services/website-design"
+        faqs={WEB_FAQS}
+      />
       {/* ── 1. Hero Section ── */}
       <div className="sp-hero">
         <div className="wrap">
@@ -28,7 +60,7 @@ export default function WebsiteDesignPage() {
             ]}
           />
           <p className="kicker">Conversion-Focused Web Engineering</p>
-          <h1>Website Design &amp; Development Built to Turn Visitors into Enquiries</h1>
+          <h1>Website Development for Indian Businesses That Want More Enquiries</h1>
           <p className="lead">
             A website is not an art project—it is your 24/7 commercial front desk.
             We engineer lightning-fast, mobile-first websites with clean layouts,
@@ -240,8 +272,45 @@ export default function WebsiteDesignPage() {
         </div>
       </section>
 
-      {/* ── 6. FAQ Accordion ── */}
+      {/* ── 5.5 How Pricing Works ── */}
       <section className="sp-section-alt">
+        <div className="wrap">
+          <div className="section-head">
+            <p className="kicker">Transparent Pricing</p>
+            <h2>How website development pricing works</h2>
+            <p className="intro">
+              Cost depends on page count, custom copywriting, CMS setup, and third-party integrations. See our full{" "}
+              <Link href="/blog/website-cost-in-india" style={{ color: "var(--primary)", textDecoration: "underline" }}>
+                2026 Website Cost in India guide
+              </Link>{" "}
+              or review typical ranges below:
+            </p>
+          </div>
+          <div className="list">
+            <div className="item">
+              <h3>Landing Page (1 Page)</h3>
+              <p>
+                Typically ₹5,000 – ₹15,000. Ideal for Google/Meta Ad campaigns, single-service launches, and fast WhatsApp lead capture.
+              </p>
+            </div>
+            <div className="item">
+              <h3>Business Website (5–10 Pages)</h3>
+              <p>
+                Typically ₹10,000 – ₹40,000. Built for clinics, coaching centers, real estate, and local services with SEO-ready service pages.
+              </p>
+            </div>
+            <div className="item">
+              <h3>Custom &amp; Multi-Location Platforms</h3>
+              <p>
+                Scoped per project based on CMS, booking flows, or payment gateways, with fixed milestone pricing agreed upfront.
+              </p>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      {/* ── 6. FAQ Accordion ── */}
+      <section>
         <div className="wrap">
           <div className="section-head">
             <p className="kicker">Frequently Asked Questions</p>

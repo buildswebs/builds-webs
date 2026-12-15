@@ -237,7 +237,7 @@ export default function HomePage() {
                       gap: "6px",
                     }}
                   >
-                    <span>Explore</span>
+                    <span>Explore {card.title}</span>
                     <span aria-hidden="true">→</span>
                   </span>
                   <div

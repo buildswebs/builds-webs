@@ -2,13 +2,37 @@ import type { Metadata } from "next";
 import AuditCta from "@/components/AuditCta";
 import Breadcrumb from "@/components/Breadcrumb";
 import ServiceLinks from "@/components/ServiceLinks";
+import ServiceSchema from "@/components/ServiceSchema";
 
 export const metadata: Metadata = {
-  title: "Google Ads Management India | Search, Call & WhatsApp Campaigns",
+  title: "Google Ads & Meta Ads Agency India",
   description:
-    "Data-driven Google Ads management for Indian businesses. We build high-intent search campaigns focused on phone calls, WhatsApp leads, and enquiries with strict budget controls.",
+    "Google Ads and Meta Ads management for Indian businesses. High-intent search, call, and WhatsApp lead campaigns with full budget control. Free audit.",
   alternates: { canonical: "https://www.buildswebs.com/services/google-ads" },
 };
+
+const GOOGLE_ADS_FAQS = [
+  {
+    question: "How much should my business spend on Google Ads?",
+    answer:
+      "We recommend starting with an ad budget sufficient to generate at least 15 to 20 qualified clicks daily over 3 to 4 weeks. For most local services in India, this typically translates to ₹15,000 to ₹35,000 monthly in direct ad spend.",
+  },
+  {
+    question: "Do I pay Google or BuildsWebs for the advertising budget?",
+    answer:
+      "You pay Google directly from your own card or net banking linked to your Google Ads account. BuildsWebs charges a transparent monthly campaign setup and management fee with zero hidden markups.",
+  },
+  {
+    question: "Can Google Ads guarantee a specific number of sales or enquiries?",
+    answer:
+      "No agency can guarantee sales because conversions depend on your pricing, sales team responsiveness, and competitor offers. We guarantee putting your business in front of verified local searchers while eliminating junk traffic.",
+  },
+  {
+    question: "How quickly can our ads start generating calls?",
+    answer:
+      "Once your account is set up and approved by Google (typically 24 to 48 hours), inbound phone calls and WhatsApp messages often begin arriving within 48 to 72 hours of live traffic.",
+  },
+];
 
 const WA_URL =
   "https://wa.me/918287593102?text=Hi%2C%20I%20would%20like%20a%20free%20audit%20of%20my%20Google%20Ads%20campaigns.";
@@ -17,6 +41,13 @@ const CALL_URL = "tel:+918287593102";
 export default function GoogleAdsPage() {
   return (
     <main className="sp">
+      <ServiceSchema
+        name="Google Ads & Meta Ads Agency India"
+        serviceType="Google Ads & Paid Search Management"
+        description="Google Ads management for Indian businesses focused on phone calls, WhatsApp leads, and high-intent search enquiries with strict budget controls."
+        url="https://www.buildswebs.com/services/google-ads"
+        faqs={GOOGLE_ADS_FAQS}
+      />
       {/* ── 1. Hero Section ── */}
       <div className="sp-hero">
         <div className="wrap">
@@ -244,8 +275,41 @@ export default function GoogleAdsPage() {
         </div>
       </section>
 
-      {/* ── 6. FAQ Accordion ── */}
+      {/* ── 5.5 How Pricing Works ── */}
       <section className="sp-section-alt">
+        <div className="wrap">
+          <div className="section-head">
+            <p className="kicker">How Pricing Works</p>
+            <h2>Direct ad spend plus a flat monthly management fee</h2>
+            <p className="intro">
+              Your ad budget goes 100% directly to Google—never marked up through agency invoices. Our management fee covers keyword research, ad copy, negative keyword protection, call tracking, and weekly optimization.
+            </p>
+          </div>
+          <div className="list">
+            <div className="item">
+              <h3>1. Ad Budget You Control</h3>
+              <p>
+                Set your own daily or monthly spending cap directly inside your Google Ads billing account. Pause or scale anytime.
+              </p>
+            </div>
+            <div className="item">
+              <h3>2. Setup &amp; Tracking Included</h3>
+              <p>
+                Includes Google Tag Manager, call conversion tracking, WhatsApp click tracking, and negative keyword lists from day one.
+              </p>
+            </div>
+            <div className="item">
+              <h3>3. Transparent Monthly Retainer</h3>
+              <p>
+                Fixed monthly fee scaled to campaign count and city coverage, with weekly cost-per-lead reporting.
+              </p>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      {/* ── 6. FAQ Accordion ── */}
+      <section>
         <div className="wrap">
           <div className="section-head">
             <p className="kicker">Frequently Asked Questions</p>

@@ -14,9 +14,12 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
     { url: `${base}/services/local-seo`, lastModified: now, changeFrequency: "monthly", priority: 0.8 },
     { url: `${base}/services/google-business-profile`, lastModified: now, changeFrequency: "monthly", priority: 0.8 },
     { url: `${base}/services/google-ads`, lastModified: now, changeFrequency: "monthly", priority: 0.8 },
+    { url: `${base}/services/meta-ads`, lastModified: now, changeFrequency: "monthly", priority: 0.8 },
     { url: `${base}/services/whatsapp-automation`, lastModified: now, changeFrequency: "monthly", priority: 0.8 },
+    { url: `${base}/services/ai-automation`, lastModified: now, changeFrequency: "monthly", priority: 0.8 },
     { url: `${base}/services/website-design`, lastModified: now, changeFrequency: "monthly", priority: 0.8 },
     { url: `${base}/services/ecommerce-development`, lastModified: now, changeFrequency: "monthly", priority: 0.8 },
+    { url: `${base}/services/mobile-app-development`, lastModified: now, changeFrequency: "monthly", priority: 0.8 },
     { url: `${base}/services/custom-software`, lastModified: now, changeFrequency: "monthly", priority: 0.8 },
 
     // About Pages
