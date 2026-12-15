@@ -208,6 +208,23 @@ export const postType = defineType({
       group: "seo",
       rows: 2,
     }),
+    defineField({
+      name: "references",
+      type: "array",
+      title: "References & Sources",
+      group: "seo",
+      description: "Credible external or official sources cited in this article.",
+      of: [
+        {
+          type: "object",
+          fields: [
+            { name: "title", type: "string", title: "Source Title" },
+            { name: "url", type: "url", title: "Source URL" },
+            { name: "publisher", type: "string", title: "Publisher / Organization" },
+          ],
+        },
+      ],
+    }),
   ],
   preview: {
     select: {

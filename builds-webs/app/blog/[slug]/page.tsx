@@ -14,6 +14,7 @@ import {
   estimateReadingTimeFromBlocks,
   extractTocHeadings,
   inferServiceFromCategory,
+  normalizeHeadingBlocks,
   SERVICE_METADATA_MAP,
   slugifyText,
 } from "@/lib/blogUtils";
@@ -39,6 +40,7 @@ interface BlogPost {
   relatedServices?: string[];
   ctaHeading?: string;
   ctaBody?: string;
+  references?: { title?: string; url?: string; publisher?: string }[];
   tags?: string[];
   category?: string;
   categorySlug?: string;
@@ -85,7 +87,8 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
     };
   }
 
-  const metaTitle = post.seoTitle || post.title;
+  const rawTitle = post.seoTitle || post.title;
+  const metaTitle = rawTitle.replace(/\s*[|\-–]\s*BuildsWebs\s*$/i, "").trim();
   const metaDescription =
     post.seoDescription ||
     post.excerpt ||
@@ -129,23 +132,24 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
 
 export default async function BlogPostPage({ params }: Props) {
   const { slug } = await params;
-  const [post, relatedPosts] = await Promise.all([
-    sanityFetch<BlogPost | null>({ query: POST_QUERY, params: { slug } }),
-    sanityFetch<RelatedPost[]>({ query: RELATED_POSTS_QUERY, params: { slug } }).catch(
-      () => [] as RelatedPost[]
-    ),
-  ]);
+  const post = await sanityFetch<BlogPost | null>({ query: POST_QUERY, params: { slug } });
 
   if (!post) {
     notFound();
   }
 
+  const relatedPosts = await sanityFetch<RelatedPost[]>({
+    query: RELATED_POSTS_QUERY,
+    params: { slug, category: post.category || "" },
+  }).catch(() => [] as RelatedPost[]);
+
   const headline = post.seoTitle || post.title;
   const description = post.seoDescription || post.excerpt;
   const canonical = post.canonicalUrl || `https://www.buildswebs.com/blog/${slug}`;
   const postImageUrl = urlForImage(post.mainImage)?.width(1200).height(700).url();
-  const readingMins = estimateReadingTimeFromBlocks(post.body);
-  const tocHeadings = extractTocHeadings(post.body);
+  const normalizedBody = normalizeHeadingBlocks(post.body);
+  const readingMins = estimateReadingTimeFromBlocks(normalizedBody);
+  const tocHeadings = extractTocHeadings(normalizedBody);
   const categorySlug =
     post.categorySlug || (post.category ? slugifyText(post.category) : undefined);
 
@@ -356,10 +360,49 @@ export default async function BlogPostPage({ params }: Props) {
             </nav>
           )}
 
-          {post.body && (
+          {normalizedBody.length > 0 && (
             <div className="post-body">
-              <CustomPortableText value={post.body} />
+              <CustomPortableText value={normalizedBody} />
             </div>
+          )}
+
+          {/* Credible References & Sources */}
+          {post.references && post.references.length > 0 && (
+            <section
+              aria-label="References and Sources"
+              style={{
+                marginTop: "40px",
+                padding: "24px",
+                backgroundColor: "var(--muted)",
+                border: "1px solid var(--border)",
+                borderRadius: "10px",
+              }}
+            >
+              <h2 style={{ fontSize: "18px", fontWeight: 700, color: "var(--foreground)", marginBottom: "12px" }}>
+                References &amp; Sources
+              </h2>
+              <ol style={{ margin: "0 0 0 20px", display: "flex", flexDirection: "column", gap: "8px" }}>
+                {post.references.map((ref, idx) => (
+                  <li key={idx} style={{ fontSize: "14.5px", color: "var(--foreground)", lineHeight: 1.5 }}>
+                    {ref.url ? (
+                      <a
+                        href={ref.url}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        style={{ color: "var(--primary)", textDecoration: "underline", fontWeight: 600 }}
+                      >
+                        {ref.title || ref.url}
+                      </a>
+                    ) : (
+                      <span>{ref.title}</span>
+                    )}
+                    {ref.publisher && (
+                      <span style={{ color: "var(--muted-foreground)" }}> — {ref.publisher}</span>
+                    )}
+                  </li>
+                ))}
+              </ol>
+            </section>
           )}
 
           {/* Related Service Links */}

@@ -37,6 +37,7 @@ export const POST_QUERY = groq`
     relatedServices,
     ctaHeading,
     ctaBody,
+    references,
     tags,
     "category": category->title,
     "categorySlug": category->slug.current,
@@ -48,7 +49,8 @@ export const POST_QUERY = groq`
 `;
 
 export const RELATED_POSTS_QUERY = groq`
-  *[${PUBLISHED_FILTER} && slug.current != $slug] | order(publishedAt desc)[0...3] {
+  *[${PUBLISHED_FILTER} && slug.current != $slug]
+  | order(select(category->title == $category => 1, 0) desc, publishedAt desc)[0...3] {
     _id,
     title,
     "slug": slug.current,

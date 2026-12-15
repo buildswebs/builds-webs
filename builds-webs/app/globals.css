@@ -839,8 +839,15 @@ details p {
   margin: 32px 0;
   border: 1px solid var(--border);
   border-radius: 8px;
-  overflow: hidden;
+  overflow-x: auto;
+  display: block;
   font-size: 15.5px;
+}
+
+@media (min-width: 640px) {
+  .post-body table {
+    display: table;
+  }
 }
 
 .post-body th {

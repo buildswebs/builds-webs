@@ -35,10 +35,28 @@ export interface TocHeading {
   text: string;
 }
 
-export function extractTocHeadings(blocks?: PortableTextBlock[]): TocHeading[] {
+/**
+ * Normalizes Portable Text heading levels when an article starts with H3
+ * without any H2 (prevents skipped H1 -> H3 hierarchy and enables TOC).
+ */
+export function normalizeHeadingBlocks(blocks?: PortableTextBlock[]): PortableTextBlock[] {
   if (!blocks || blocks.length === 0) return [];
+  const hasH2 = blocks.some((b) => b._type === "block" && b.style === "h2");
+  if (hasH2) return blocks;
+
+  return blocks.map((b) => {
+    if (b._type !== "block") return b;
+    if (b.style === "h3") return { ...b, style: "h2" };
+    if (b.style === "h4") return { ...b, style: "h3" };
+    return b;
+  });
+}
+
+export function extractTocHeadings(blocks?: PortableTextBlock[]): TocHeading[] {
+  const normalized = normalizeHeadingBlocks(blocks);
+  if (normalized.length === 0) return [];
   const headings: TocHeading[] = [];
-  for (const block of blocks) {
+  for (const block of normalized) {
     if (block._type === "block" && block.style === "h2" && Array.isArray(block.children)) {
       const text = block.children
         .map((c) => (typeof (c as { text?: string }).text === "string" ? (c as { text: string }).text : ""))
