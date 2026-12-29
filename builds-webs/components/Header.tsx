@@ -48,6 +48,14 @@ export default function Header() {
   const [searchOpen, setSearchOpen] = useState(false);
   const [searchQuery, setSearchQuery] = useState("");
   const [openMobileGroup, setOpenMobileGroup] = useState<string | null>(null);
+  const [prevPathname, setPrevPathname] = useState(pathname);
+
+  if (prevPathname !== pathname) {
+    setPrevPathname(pathname);
+    setSideOpen(false);
+    setSearchOpen(false);
+    setOpenMobileGroup(null);
+  }
 
   useEffect(() => {
     const onScroll = () => {
@@ -57,12 +65,6 @@ export default function Header() {
     window.addEventListener("scroll", onScroll, { passive: true });
     return () => window.removeEventListener("scroll", onScroll);
   }, [isHome]);
-
-  useEffect(() => {
-    setSideOpen(false);
-    setSearchOpen(false);
-    setOpenMobileGroup(null);
-  }, [pathname]);
 
   useEffect(() => {
     const onKey = (e: KeyboardEvent) => {

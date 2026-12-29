@@ -246,7 +246,7 @@ export default async function BlogPostPage({ params }: Props) {
                 ],
               },
             ],
-          }),
+          }).replace(/</g, "\\u003c"),
         }}
       />
 

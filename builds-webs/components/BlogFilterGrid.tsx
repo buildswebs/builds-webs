@@ -1,6 +1,7 @@
 "use client";
 
-import { useState, useMemo, useEffect } from "react";
+import { useState, useMemo } from "react";
+import { useSearchParams } from "next/navigation";
 import Link from "next/link";
 import { estimateReadingTimeFromChars, slugifyText } from "@/lib/blogUtils";
 
@@ -32,17 +33,12 @@ export default function BlogFilterGrid({
   activeCategorySlug,
   initialQuery = "",
 }: Props) {
-  const [query, setQuery] = useState(initialQuery);
+  const searchParams = useSearchParams();
+  const urlQuery = searchParams.get("q") || "";
+  const [query, setQuery] = useState(initialQuery || urlQuery);
   const [selectedCategory, setSelectedCategory] = useState<string>(
     activeCategorySlug || "all"
   );
-
-  useEffect(() => {
-    if (typeof window !== "undefined") {
-      const q = new URLSearchParams(window.location.search).get("q");
-      if (q) setQuery(q);
-    }
-  }, []);
 
   const filteredPosts = useMemo(() => {
     const q = query.trim().toLowerCase();

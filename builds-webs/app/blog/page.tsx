@@ -1,3 +1,4 @@
+import { Suspense } from "react";
 import type { Metadata } from "next";
 import Link from "next/link";
 import GrowbizPageTitle from "@/components/GrowbizPageTitle";
@@ -106,7 +107,9 @@ export default async function BlogPage() {
               </Link>
             </div>
           ) : (
-            <BlogFilterGrid posts={posts} categories={categories} />
+            <Suspense fallback={null}>
+              <BlogFilterGrid posts={posts} categories={categories} />
+            </Suspense>
           )}
         </div>
       </section>

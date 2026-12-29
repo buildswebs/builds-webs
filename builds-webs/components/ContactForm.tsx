@@ -45,17 +45,19 @@ export default function ContactForm() {
         `*City/Business:* ${formData.city || "Not provided"}\n` +
         `*Message:* ${formData.message || "I would like to discuss digital growth services."}`
     );
-    window.open(`https://wa.me/918287593102?text=${text}`, "_blank");
+    window.open(
+      `https://wa.me/918287593102?text=${text}`,
+      "_blank",
+      "noopener,noreferrer"
+    );
   };
 
   const handleSubmit = (e: React.FormEvent) => {
     e.preventDefault();
     setLoading(true);
-    setTimeout(() => {
-      setLoading(false);
-      setSubmitted(true);
-      handleWhatsAppSubmit();
-    }, 400);
+    handleWhatsAppSubmit();
+    setLoading(false);
+    setSubmitted(true);
   };
 
   return (
