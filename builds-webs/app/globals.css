@@ -629,15 +629,17 @@ body {
   }
 }
 
-.bw-header-inner .header__search a {
-  color: #ffffff;
-  border-color: rgba(255, 255, 255, 0.35);
+.bw-header-inner .header__search a,
+.bw-header-inner.sticky .header__search a {
+  color: #ffffff !important;
+  border-color: rgba(255, 255, 255, 0.35) !important;
 }
 
-.bw-header-inner .header__search a:hover {
+.bw-header-inner .header__search a:hover,
+.bw-header-inner.sticky .header__search a:hover {
   background: #6639ff;
-  border-color: #6639ff;
-  color: #ffffff;
+  border-color: #6639ff !important;
+  color: #ffffff !important;
 }
 
 .side-info {
