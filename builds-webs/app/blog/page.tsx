@@ -1,6 +1,6 @@
 import type { Metadata } from "next";
 import Link from "next/link";
-import Breadcrumb from "@/components/Breadcrumb";
+import GrowbizPageTitle from "@/components/GrowbizPageTitle";
 import AuditCta from "@/components/AuditCta";
 import BlogFilterGrid, { type BlogListPost } from "@/components/BlogFilterGrid";
 import { sanityFetch } from "@/sanity/lib/client";
@@ -57,7 +57,7 @@ export default async function BlogPage() {
     publishedAt: p.publishedAt,
     featured: p.featured,
     excerpt: p.excerpt,
-    imageUrl: urlForImage(p.mainImage)?.width(600).height(380).url(),
+    imageUrl: urlForImage(p.mainImage)?.width(800).height(460).url(),
     imageAlt: p.mainImage?.alt || p.title,
     category: p.category,
     categorySlug: p.categorySlug || (p.category ? slugifyText(p.category) : undefined),
@@ -71,53 +71,38 @@ export default async function BlogPage() {
   }));
 
   return (
-    <main className="sp">
-      {/* ── Blog Hero ── */}
-      <div className="sp-hero">
-        <div className="wrap">
-          <Breadcrumb
-            crumbs={[
-              { label: "Home", href: "/" },
-              { label: "Blog" },
-            ]}
-          />
-          <p className="kicker">Growth Guides &amp; Industry Insights</p>
-          <h1>Practical Advice on Growing Your Local Business Online</h1>
-          <p className="lead">
-            Actionable playbooks on local SEO, Google Business Profile, Google Ads,
-            website pricing, WhatsApp automation, and custom software systems for
-            ambitious businesses across India.
-          </p>
-        </div>
-      </div>
+    <>
+      <GrowbizPageTitle
+        title="Blog"
+        crumbs={[
+          { label: "Home", href: "/" },
+          { label: "Blog" },
+        ]}
+      />
 
-      {/* ── Articles Grid with Search & Category Filters ── */}
-      <section>
-        <div className="wrap">
+      <section className="pt-120 pb-90">
+        <div className="container">
           {posts.length === 0 ? (
             <div
               style={{
                 padding: "48px 36px",
-                borderRadius: "12px",
-                border: "1px dashed var(--border)",
-                backgroundColor: "var(--card)",
-                maxWidth: "640px",
-                margin: "20px 0",
+                borderRadius: "6px",
+                border: "1px dashed #e0dfec",
+                backgroundColor: "#fafafa",
+                maxWidth: "680px",
+                margin: "0 auto",
+                textAlign: "center",
               }}
             >
-              <h2 style={{ fontSize: "22px", marginBottom: "12px", color: "var(--foreground)" }}>
+              <h2 style={{ fontSize: "24px", marginBottom: "12px", color: "#040021" }}>
                 No articles published yet
               </h2>
-              <p style={{ color: "var(--muted-foreground)", fontSize: "15px", lineHeight: "1.65", marginBottom: "24px" }}>
+              <p style={{ color: "#8f98a8", fontSize: "15px", lineHeight: "1.65", marginBottom: "24px" }}>
                 Articles published in your Sanity Studio will appear here automatically with full search indexing.
               </p>
-              <Link
-                href="/studio"
-                className="btn"
-                style={{ fontSize: "14px", padding: "10px 20px" }}
-              >
-                <span>Open Sanity Studio</span>
-                <span aria-hidden="true" style={{ marginLeft: "6px" }}>→</span>
+              <Link href="/studio" className="grb-btn">
+                Open Sanity Studio
+                <i className="fas fa-arrow-right" />
               </Link>
             </div>
           ) : (
@@ -127,6 +112,6 @@ export default async function BlogPage() {
       </section>
 
       <AuditCta />
-    </main>
+    </>
   );
 }

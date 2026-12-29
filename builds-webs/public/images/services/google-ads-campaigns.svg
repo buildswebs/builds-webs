@@ -1,0 +1,24 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 600" width="800" height="600" role="img" aria-label="Google Ads campaign performance dashboard">
+  <rect width="800" height="600" rx="20" fill="#F3EAF4"/>
+  <rect x="24" y="24" width="752" height="552" rx="16" fill="#FFFFFF" stroke="#E6D7E9" stroke-width="2"/>
+  
+  <rect x="52" y="52" width="216" height="120" rx="12" fill="#F3EAF4" stroke="#E6D7E9"/>
+  <text x="76" y="88" font-family="sans-serif" font-size="13" font-weight="700" fill="#605466">SEARCH CLICKS</text>
+  <rect x="76" y="108" width="110" height="24" rx="8" fill="#111111"/>
+  <rect x="292" y="52" width="216" height="120" rx="12" fill="#F3EAF4" stroke="#E6D7E9"/>
+  <text x="316" y="88" font-family="sans-serif" font-size="13" font-weight="700" fill="#605466">CALL LEADS</text>
+  <rect x="316" y="108" width="100" height="24" rx="8" fill="#9400D3"/>
+  <rect x="532" y="52" width="216" height="120" rx="12" fill="#F3EAF4" stroke="#E6D7E9"/>
+  <text x="556" y="88" font-family="sans-serif" font-size="13" font-weight="700" fill="#605466">BUDGET CAP</text>
+  <rect x="556" y="108" width="120" height="24" rx="8" fill="#111111"/>
+  <rect x="52" y="196" width="696" height="352" rx="14" fill="#FFFFFF" stroke="#E6D7E9"/>
+  <rect x="92" y="440" width="54" height="72" rx="8" fill="#D8D7FF"/>
+  <rect x="176" y="390" width="54" height="122" rx="8" fill="#D8D7FF"/>
+  <rect x="260" y="340" width="54" height="172" rx="8" fill="#9400D3" opacity="0.6"/>
+  <rect x="344" y="300" width="54" height="212" rx="8" fill="#9400D3" opacity="0.75"/>
+  <rect x="428" y="260" width="54" height="252" rx="8" fill="#9400D3" opacity="0.88"/>
+  <rect x="512" y="232" width="54" height="280" rx="8" fill="#9400D3"/>
+  <rect x="596" y="246" width="110" height="44" rx="10" fill="#F3EAF4" stroke="#9400D3"/>
+  <text x="651" y="273" font-family="sans-serif" font-size="13" font-weight="700" fill="#9400D3" text-anchor="middle">HIGH INTENT</text>
+
+</svg>

@@ -1,0 +1,20 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 600" width="800" height="600" role="img" aria-label="Mobile app UI interface for Android and iOS">
+  <rect width="800" height="600" rx="20" fill="#F3EAF4"/>
+  <rect x="24" y="24" width="752" height="552" rx="16" fill="#FFFFFF" stroke="#E6D7E9" stroke-width="2"/>
+  
+  <rect x="136" y="56" width="236" height="488" rx="30" fill="#111111"/>
+  <rect x="148" y="72" width="212" height="456" rx="22" fill="#FFFFFF"/>
+  <rect x="168" y="102" width="172" height="90" rx="14" fill="#9400D3"/>
+  <text x="254" y="152" font-family="sans-serif" font-size="16" font-weight="700" fill="#FFF" text-anchor="middle">Booking &amp; Orders</text>
+  <rect x="168" y="212" width="172" height="68" rx="12" fill="#F3EAF4"/>
+  <rect x="168" y="296" width="172" height="68" rx="12" fill="#F3EAF4"/>
+  <rect x="168" y="380" width="172" height="68" rx="12" fill="#F3EAF4"/>
+  <rect x="168" y="464" width="172" height="40" rx="20" fill="#9400D3"/>
+  <rect x="428" y="108" width="236" height="436" rx="30" fill="#111111"/>
+  <rect x="440" y="124" width="212" height="404" rx="22" fill="#FFFFFF"/>
+  <rect x="460" y="152" width="172" height="24" rx="8" fill="#111111"/>
+  <rect x="460" y="194" width="172" height="120" rx="14" fill="#F3EAF4"/>
+  <rect x="460" y="334" width="172" height="46" rx="23" fill="#9400D3"/>
+  <text x="546" y="362" font-family="sans-serif" font-size="14" font-weight="700" fill="#FFF" text-anchor="middle">Pay via UPI</text>
+
+</svg>

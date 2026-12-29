@@ -1,0 +1,26 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 600" width="800" height="600" role="img" aria-label="Custom CRM and business management dashboard">
+  <rect width="800" height="600" rx="20" fill="#F3EAF4"/>
+  <rect x="24" y="24" width="752" height="552" rx="16" fill="#FFFFFF" stroke="#E6D7E9" stroke-width="2"/>
+  
+  <rect x="44" y="44" width="160" height="512" rx="12" fill="#F3EAF4" stroke="#E6D7E9"/>
+  <rect x="68" y="76" width="112" height="22" rx="6" fill="#9400D3"/>
+  <rect x="68" y="130" width="112" height="14" rx="7" fill="#111111" opacity="0.7"/>
+  <rect x="68" y="164" width="94" height="14" rx="7" fill="#605466" opacity="0.5"/>
+  <rect x="68" y="198" width="102" height="14" rx="7" fill="#605466" opacity="0.5"/>
+  <rect x="68" y="232" width="88" height="14" rx="7" fill="#605466" opacity="0.5"/>
+  <rect x="224" y="44" width="532" height="136" rx="12" fill="#FFFFFF" stroke="#E6D7E9"/>
+  <text x="248" y="82" font-family="sans-serif" font-size="16" font-weight="700" fill="#111111">LEAD PIPELINE &amp; RBAC PORTAL</text>
+  <rect x="248" y="106" width="144" height="50" rx="8" fill="#F3EAF4"/>
+  <rect x="412" y="106" width="144" height="50" rx="8" fill="#F3EAF4"/>
+  <rect x="576" y="106" width="144" height="50" rx="8" fill="#D8D7FF"/>
+  <rect x="224" y="200" width="532" height="356" rx="12" fill="#FFFFFF" stroke="#E6D7E9"/>
+  <rect x="248" y="226" width="484" height="36" rx="8" fill="#F3EAF4"/>
+  <rect x="248" y="282" width="484" height="44" rx="8" fill="#FFFFFF" stroke="#E6D7E9"/>
+  <rect x="248" y="340" width="484" height="44" rx="8" fill="#FFFFFF" stroke="#E6D7E9"/>
+  <rect x="248" y="398" width="484" height="44" rx="8" fill="#FFFFFF" stroke="#E6D7E9"/>
+  <rect x="248" y="456" width="484" height="44" rx="8" fill="#FFFFFF" stroke="#E6D7E9"/>
+  <rect x="610" y="294" width="96" height="20" rx="10" fill="#9400D3"/>
+  <rect x="610" y="352" width="96" height="20" rx="10" fill="#D8D7FF"/>
+  <rect x="610" y="410" width="96" height="20" rx="10" fill="#9400D3"/>
+
+</svg>

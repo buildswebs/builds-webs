@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import Image from "next/image";
 import AuditCta from "@/components/AuditCta";
 import Breadcrumb from "@/components/Breadcrumb";
 import ServiceLinks from "@/components/ServiceLinks";
@@ -218,7 +219,9 @@ export default function CustomSoftwarePage() {
       {/* ── Page Hero ── */}
       <div className="sp-hero">
         <div className="wrap">
-          <Breadcrumb
+          <div className="sp-hero-split">
+            <div>
+              <Breadcrumb
             crumbs={[
               { label: "Home", href: "/" },
               { label: "Services", href: "/services" },
@@ -262,6 +265,18 @@ export default function CustomSoftwarePage() {
             <a className="btn alt" href="tel:+918287593102">
               Call +91 82875 93102
             </a>
+          </div>
+            </div>
+            <div className="sp-hero-visual">
+              <Image
+                src="/images/services/custom-crm-software.svg"
+                alt="Custom CRM and business management dashboard interface"
+                width={800}
+                height={600}
+                priority
+                sizes="(max-width: 1023px) 100vw, 460px"
+              />
+            </div>
           </div>
         </div>
       </div>

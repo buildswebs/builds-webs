@@ -1,7 +1,6 @@
 "use client";
 
 import { useState } from "react";
-import styles from "./Footer.module.css";
 
 export default function FooterNewsletter() {
   const [email, setEmail] = useState("");
@@ -14,40 +13,41 @@ export default function FooterNewsletter() {
     }
   };
 
-  return (
-    <div className={styles.newsletterBox}>
-      <p className={styles.newsletterTitle}>Stay up to date. Subscribe to our Growth Newsletter</p>
-      <p className={styles.newsletterSub}>
-        Get high-ROI local SEO tactics, conversion audits &amp; digital engineering insights.
-      </p>
+  if (submitted) {
+    return (
+      <div
+        className="mb-30"
+        role="status"
+        style={{
+          background: "rgba(102, 57, 255, 0.22)",
+          border: "1px solid rgba(255, 255, 255, 0.2)",
+          borderRadius: "4px",
+          padding: "16px 22px",
+          color: "#ffffff",
+          fontSize: "15px",
+          fontWeight: 500,
+        }}
+      >
+        <i className="fas fa-check-circle" style={{ color: "#ffc400", marginRight: "10px" }} />
+        Thank you! You’re subscribed to BuildsWebs Growth Dispatch.
+      </div>
+    );
+  }
 
-      {submitted ? (
-        <div className={styles.newsletterSuccess} role="status">
-          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5">
-            <polyline points="20 6 9 17 4 12" />
-          </svg>
-          <span>Thank you! You’re subscribed to BuildsWebs Growth Dispatch.</span>
-        </div>
-      ) : (
-        <form onSubmit={handleSubmit} className={styles.newsletterForm}>
-          <input
-            type="email"
-            value={email}
-            onChange={(e) => setEmail(e.target.value)}
-            placeholder="Enter your Email"
-            aria-label="Email address for newsletter"
-            className={styles.newsletterInput}
-            required
-          />
-          <button type="submit" className={styles.newsletterBtn}>
-            <span>Submit</span>
-            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5" aria-hidden="true">
-              <polyline points="9 18 15 12 9 6" />
-            </svg>
-          </button>
-        </form>
-      )}
-    </div>
+  return (
+    <form onSubmit={handleSubmit} className="subscribe-form mb-30">
+      <input
+        type="email"
+        value={email}
+        onChange={(e) => setEmail(e.target.value)}
+        placeholder="Enter your email..."
+        aria-label="Email address for newsletter"
+        required
+      />
+      <button type="submit">
+        <i className="fas fa-paper-plane" />
+        Subscribe Us
+      </button>
+    </form>
   );
 }
-

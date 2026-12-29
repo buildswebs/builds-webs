@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import Image from "next/image";
 import Link from "next/link";
 import AuditCta from "@/components/AuditCta";
 import Breadcrumb from "@/components/Breadcrumb";
@@ -52,7 +53,9 @@ export default function WebsiteDesignPage() {
       {/* ── 1. Hero Section ── */}
       <div className="sp-hero">
         <div className="wrap">
-          <Breadcrumb
+          <div className="sp-hero-split">
+            <div>
+              <Breadcrumb
             crumbs={[
               { label: "Home", href: "/" },
               { label: "Services", href: "/services" },
@@ -96,6 +99,18 @@ export default function WebsiteDesignPage() {
             <a className="btn alt" href={CALL_URL}>
               Call +91 82875 93102
             </a>
+          </div>
+            </div>
+            <div className="sp-hero-visual">
+              <Image
+                src="/images/services/website-development-mockup.svg"
+                alt="Responsive desktop and mobile business website mockup"
+                width={800}
+                height={600}
+                priority
+                sizes="(max-width: 1023px) 100vw, 460px"
+              />
+            </div>
           </div>
         </div>
       </div>

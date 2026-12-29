@@ -1,0 +1,30 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 600" width="800" height="600" role="img" aria-label="WhatsApp chat automation interface">
+  <rect width="800" height="600" rx="20" fill="#F3EAF4"/>
+  <rect x="24" y="24" width="752" height="552" rx="16" fill="#FFFFFF" stroke="#E6D7E9" stroke-width="2"/>
+  
+  <rect x="64" y="56" width="260" height="488" rx="28" fill="#111111"/>
+  <rect x="76" y="72" width="236" height="456" rx="20" fill="#FFFFFF"/>
+  <rect x="76" y="72" width="236" height="58" rx="16" fill="#9400D3"/>
+  <text x="194" y="107" font-family="sans-serif" font-size="15" font-weight="700" fill="#FFF" text-anchor="middle">WhatsApp Auto-Reply</text>
+  <rect x="92" y="150" width="168" height="48" rx="12" fill="#F3EAF4"/>
+  <rect x="106" y="166" width="130" height="12" rx="6" fill="#111111" opacity="0.8"/>
+  <rect x="128" y="216" width="168" height="64" rx="12" fill="#9400D3"/>
+  <rect x="142" y="232" width="136" height="10" rx="5" fill="#FFF"/>
+  <rect x="142" y="250" width="106" height="10" rx="5" fill="#FFF" opacity="0.8"/>
+  <rect x="92" y="298" width="150" height="44" rx="12" fill="#F3EAF4"/>
+  <rect x="106" y="314" width="110" height="12" rx="6" fill="#111111" opacity="0.8"/>
+  <rect x="128" y="360" width="168" height="64" rx="12" fill="#9400D3"/>
+  <rect x="142" y="376" width="130" height="10" rx="5" fill="#FFF"/>
+  <rect x="142" y="394" width="90" height="10" rx="5" fill="#FFF" opacity="0.8"/>
+  <path d="M332 290 L412 290" stroke="#9400D3" stroke-width="4" stroke-dasharray="8 6"/>
+  <rect x="424" y="96" width="320" height="124" rx="14" fill="#F3EAF4" stroke="#E6D7E9"/>
+  <text x="452" y="136" font-family="sans-serif" font-size="16" font-weight="700" fill="#111111">1. Instant Reply (&lt;30s)</text>
+  <rect x="452" y="156" width="240" height="12" rx="6" fill="#605466" opacity="0.55"/>
+  <rect x="424" y="242" width="320" height="124" rx="14" fill="#F3EAF4" stroke="#E6D7E9"/>
+  <text x="452" y="282" font-family="sans-serif" font-size="16" font-weight="700" fill="#111111">2. CRM &amp; Sheet Sync</text>
+  <rect x="452" y="302" width="220" height="12" rx="6" fill="#605466" opacity="0.55"/>
+  <rect x="424" y="388" width="320" height="124" rx="14" fill="#F3EAF4" stroke="#E6D7E9"/>
+  <text x="452" y="428" font-family="sans-serif" font-size="16" font-weight="700" fill="#111111">3. Staff Alert &amp; Follow-Up</text>
+  <rect x="452" y="448" width="250" height="12" rx="6" fill="#605466" opacity="0.55"/>
+
+</svg>

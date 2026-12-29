@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import Image from "next/image";
 import AuditCta from "@/components/AuditCta";
 import Breadcrumb from "@/components/Breadcrumb";
 import ServiceLinks from "@/components/ServiceLinks";
@@ -52,7 +53,9 @@ export default function MetaAdsPage() {
       {/* ── 1. Hero Section ── */}
       <div className="sp-hero">
         <div className="wrap">
-          <Breadcrumb
+          <div className="sp-hero-split">
+            <div>
+              <Breadcrumb
             crumbs={[
               { label: "Home", href: "/" },
               { label: "Services", href: "/services" },
@@ -95,6 +98,18 @@ export default function MetaAdsPage() {
             <a className="btn alt" href={CALL_URL}>
               Call +91 82875 93102
             </a>
+          </div>
+            </div>
+            <div className="sp-hero-visual">
+              <Image
+                src="/images/services/meta-ads-funnels.svg"
+                alt="Instagram and Facebook Meta Ads Click-to-WhatsApp lead funnel interface"
+                width={800}
+                height={600}
+                priority
+                sizes="(max-width: 1023px) 100vw, 460px"
+              />
+            </div>
           </div>
         </div>
       </div>

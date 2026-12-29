@@ -1,0 +1,22 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 600" width="800" height="600" role="img" aria-label="Instagram and Facebook Meta Ads lead funnel">
+  <rect width="800" height="600" rx="20" fill="#F3EAF4"/>
+  <rect x="24" y="24" width="752" height="552" rx="16" fill="#FFFFFF" stroke="#E6D7E9" stroke-width="2"/>
+  
+  <rect x="70" y="70" width="280" height="460" rx="24" fill="#FFFFFF" stroke="#E6D7E9" stroke-width="2"/>
+  <rect x="94" y="96" width="232" height="232" rx="14" fill="#F3EAF4"/>
+  <text x="210" y="220" font-family="sans-serif" font-size="22" font-weight="800" fill="#9400D3" text-anchor="middle">LOCAL REEL AD</text>
+  <rect x="94" y="350" width="200" height="16" rx="8" fill="#111111"/>
+  <rect x="94" y="378" width="150" height="12" rx="6" fill="#605466" opacity="0.5"/>
+  <rect x="94" y="420" width="232" height="48" rx="24" fill="#9400D3"/>
+  <text x="210" y="449" font-family="sans-serif" font-size="15" font-weight="700" fill="#FFF" text-anchor="middle">Message on WhatsApp</text>
+  <rect x="400" y="100" width="330" height="120" rx="14" fill="#F3EAF4" stroke="#E6D7E9"/>
+  <text x="428" y="148" font-family="sans-serif" font-size="17" font-weight="700" fill="#111111">3–25 km Pin-Code Radius</text>
+  <rect x="428" y="170" width="220" height="12" rx="6" fill="#605466" opacity="0.55"/>
+  <rect x="400" y="246" width="330" height="120" rx="14" fill="#F3EAF4" stroke="#E6D7E9"/>
+  <text x="428" y="294" font-family="sans-serif" font-size="17" font-weight="700" fill="#111111">Meta Pixel + CAPI Tracking</text>
+  <rect x="428" y="316" width="200" height="12" rx="6" fill="#605466" opacity="0.55"/>
+  <rect x="400" y="392" width="330" height="120" rx="14" fill="#F3EAF4" stroke="#E6D7E9"/>
+  <text x="428" y="440" font-family="sans-serif" font-size="17" font-weight="700" fill="#111111">Instant CRM Lead Capture</text>
+  <rect x="428" y="462" width="230" height="12" rx="6" fill="#605466" opacity="0.55"/>
+
+</svg>

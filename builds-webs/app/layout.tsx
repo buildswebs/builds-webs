@@ -56,6 +56,16 @@ export default function RootLayout({
           href="https://fonts.gstatic.com"
           crossOrigin="anonymous"
         />
+        <link
+          rel="stylesheet"
+          href="https://fonts.googleapis.com/css2?family=Roboto:wght@300;400;500;700;900&display=swap"
+        />
+        <link rel="stylesheet" href="/growbiz/css/bootstrap.min.css" />
+        <link rel="stylesheet" href="/growbiz/css/animate.min.css" />
+        <link rel="stylesheet" href="/growbiz/css/custom-animation.css" />
+        <link rel="stylesheet" href="/growbiz/css/fontawesome-all.min.css" />
+        <link rel="stylesheet" href="/growbiz/css/flaticon.css" />
+        <link rel="stylesheet" href="/growbiz/css/main.css" />
         <script
           type="application/ld+json"
           dangerouslySetInnerHTML={{

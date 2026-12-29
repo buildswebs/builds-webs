@@ -1,0 +1,28 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 600" width="800" height="600" role="img" aria-label="Online storefront and product interface">
+  <rect width="800" height="600" rx="20" fill="#F3EAF4"/>
+  <rect x="24" y="24" width="752" height="552" rx="16" fill="#FFFFFF" stroke="#E6D7E9" stroke-width="2"/>
+  
+  <rect x="52" y="56" width="696" height="52" rx="10" fill="#F3EAF4" stroke="#E6D7E9"/>
+  <rect x="76" y="72" width="120" height="20" rx="6" fill="#111111"/>
+  <rect x="610" y="68" width="114" height="28" rx="14" fill="#9400D3"/>
+  <text x="667" y="87" font-family="sans-serif" font-size="12" font-weight="700" fill="#FFF" text-anchor="middle">UPI CHECKOUT</text>
+  <rect x="52" y="132" width="216" height="260" rx="12" fill="#FFFFFF" stroke="#E6D7E9"/>
+  <rect x="68" y="148" width="184" height="130" rx="8" fill="#F3EAF4"/>
+  <rect x="68" y="294" width="140" height="14" rx="7" fill="#111111"/>
+  <rect x="68" y="320" width="80" height="14" rx="7" fill="#9400D3"/>
+  <rect x="68" y="346" width="184" height="30" rx="15" fill="#9400D3"/>
+  <rect x="292" y="132" width="216" height="260" rx="12" fill="#FFFFFF" stroke="#E6D7E9"/>
+  <rect x="308" y="148" width="184" height="130" rx="8" fill="#F3EAF4"/>
+  <rect x="308" y="294" width="150" height="14" rx="7" fill="#111111"/>
+  <rect x="308" y="320" width="80" height="14" rx="7" fill="#9400D3"/>
+  <rect x="308" y="346" width="184" height="30" rx="15" fill="#9400D3"/>
+  <rect x="532" y="132" width="216" height="260" rx="12" fill="#FFFFFF" stroke="#E6D7E9"/>
+  <rect x="548" y="148" width="184" height="130" rx="8" fill="#F3EAF4"/>
+  <rect x="548" y="294" width="130" height="14" rx="7" fill="#111111"/>
+  <rect x="548" y="320" width="80" height="14" rx="7" fill="#9400D3"/>
+  <rect x="548" y="346" width="184" height="30" rx="15" fill="#9400D3"/>
+  <rect x="52" y="416" width="696" height="132" rx="12" fill="#F3EAF4" stroke="#E6D7E9"/>
+  <text x="80" y="462" font-family="sans-serif" font-size="18" font-weight="700" fill="#111111">PIN-Code Serviceability · COD Verification · Razorpay &amp; UPI</text>
+  <rect x="80" y="486" width="420" height="14" rx="7" fill="#605466" opacity="0.5"/>
+
+</svg>

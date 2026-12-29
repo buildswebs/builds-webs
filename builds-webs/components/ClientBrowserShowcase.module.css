@@ -1,0 +1,241 @@
+/* ============================================================
+   BuildsWebs – Our Clients Browser Window Showcase
+   ============================================================ */
+
+.section {
+  padding: 68px 0;
+  background-color: var(--background);
+}
+
+@media (min-width: 1024px) {
+  .section {
+    padding: 88px 0;
+  }
+}
+
+.header {
+  max-width: 720px;
+  margin-bottom: 44px;
+}
+
+.heading {
+  font-size: clamp(26px, 3.2vw, 36px);
+  font-weight: 800;
+  color: var(--foreground);
+  line-height: 1.2;
+  letter-spacing: -0.02em;
+  margin-bottom: 12px;
+}
+
+.subheading {
+  font-size: 16.5px;
+  line-height: 1.7;
+  color: var(--muted-foreground);
+}
+
+/* Responsive Grid: 1 col mobile, 2 col tablet/laptop, 3 col large desktop */
+.grid {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 36px;
+}
+
+@media (min-width: 768px) {
+  .grid {
+    grid-template-columns: repeat(2, 1fr);
+    gap: 36px;
+  }
+}
+
+@media (min-width: 1280px) {
+  .grid {
+    grid-template-columns: repeat(3, 1fr);
+    gap: 40px;
+  }
+}
+
+.projectItem {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+/* Browser Window Frame */
+.browserFrame {
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  overflow: hidden;
+  background-color: var(--card);
+  transition: transform 0.25s ease, border-color 0.25s ease;
+}
+
+.browserChrome {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 10px 14px;
+  background-color: var(--muted);
+  border-bottom: 1px solid var(--border);
+}
+
+.dots {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  flex-shrink: 0;
+}
+
+.dot {
+  width: 9px;
+  height: 9px;
+  border-radius: 50%;
+  background-color: var(--border);
+  display: inline-block;
+}
+
+.addressBar {
+  flex: 1;
+  min-width: 0;
+  background-color: var(--card);
+  border: 1px solid var(--border);
+  border-radius: 6px;
+  padding: 4px 10px;
+  font-family: var(--font-mono);
+  font-size: 11.5px;
+  color: var(--muted-foreground);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.viewport {
+  position: relative;
+  width: 100%;
+  aspect-ratio: 16 / 10;
+  overflow: hidden;
+  background-color: #fafafa;
+}
+
+.screenshotImg {
+  object-fit: cover;
+  object-position: top center;
+}
+
+.fullPageImg {
+  width: 100%;
+  height: auto;
+  display: block;
+  transform: translateY(0);
+  transition: transform 3.2s cubic-bezier(0.25, 0.1, 0.25, 1);
+  will-change: transform;
+}
+
+/* Client Details Below Frame */
+.meta {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.metaTop {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 12px;
+}
+
+.clientName {
+  font-size: 19px;
+  font-weight: 700;
+  color: var(--foreground);
+  line-height: 1.3;
+  margin: 0;
+}
+
+.industryLocation {
+  font-size: 14px;
+  color: var(--muted-foreground);
+  line-height: 1.5;
+}
+
+.servicesRow {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  margin-top: 4px;
+}
+
+.serviceTag {
+  font-size: 12px;
+  font-weight: 600;
+  color: var(--foreground);
+  background-color: var(--muted);
+  border: 1px solid var(--border);
+  border-radius: 99px;
+  padding: 3px 10px;
+}
+
+.visitLink {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 14px;
+  font-weight: 600;
+  color: var(--primary);
+  text-decoration: none;
+  margin-top: 4px;
+  width: fit-content;
+}
+
+.linkArrow {
+  display: inline-block;
+  transition: transform 0.2s ease;
+}
+
+/* Desktop-only Hover Interactions */
+@media (hover: hover) and (pointer: fine) {
+  .projectItem:hover .browserFrame {
+    transform: translateY(-4px);
+    border-color: var(--primary);
+  }
+
+  .projectItem:hover .fullPageImg {
+    transform: translateY(calc(-100% + 220px));
+  }
+
+  .projectItem:hover .linkArrow {
+    transform: translate(3px, -2px);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .browserFrame,
+  .fullPageImg,
+  .linkArrow {
+    transition: none;
+    transform: none !important;
+  }
+}
+
+/* Empty State (until genuine client screenshots are added) */
+.emptyState {
+  padding: 40px 28px;
+  border: 1px dashed var(--border);
+  border-radius: 12px;
+  background-color: var(--card);
+  max-width: 680px;
+}
+
+.emptyTitle {
+  font-size: 19px;
+  font-weight: 700;
+  color: var(--foreground);
+  margin-bottom: 8px;
+}
+
+.emptyDesc {
+  font-size: 15px;
+  line-height: 1.65;
+  color: var(--muted-foreground);
+  margin-bottom: 20px;
+}
