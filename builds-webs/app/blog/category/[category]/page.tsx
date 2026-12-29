@@ -1,3 +1,4 @@
+import { Suspense } from "react";
 import type { Metadata } from "next";
 import Link from "next/link";
 import Breadcrumb from "@/components/Breadcrumb";
@@ -134,11 +135,13 @@ export default async function BlogCategoryPage({
 
       <section>
         <div className="wrap">
-          <BlogFilterGrid
-            posts={posts}
-            categories={categories.map((c) => ({ title: c.title, slug: c.slug }))}
-            activeCategorySlug={category}
-          />
+          <Suspense fallback={null}>
+            <BlogFilterGrid
+              posts={posts}
+              categories={categories.map((c) => ({ title: c.title, slug: c.slug }))}
+              activeCategorySlug={category}
+            />
+          </Suspense>
         </div>
       </section>
 
