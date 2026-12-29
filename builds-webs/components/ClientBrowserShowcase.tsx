@@ -62,7 +62,7 @@ export default function ClientBrowserShowcase({ clients }: Props) {
                 >
                   <input
                     type="text"
-                    placeholder="Search Projects (e.g. Fitness, Crop Science, Website)..."
+                    placeholder="Search projects..."
                     value={search}
                     onChange={(e) => setSearch(e.target.value)}
                     aria-label="Search client projects"

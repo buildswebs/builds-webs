@@ -897,14 +897,43 @@ body {
     padding: 64px 0 !important;
   }
   .testimonial-single.st-1 {
-    padding: 40px 20px 36px !important;
+    padding: 40px 20px 30px !important;
+    position: relative;
+  }
+  .testimonial-review {
+    position: static !important;
+    transform: none !important;
+    margin: 22px auto 0 !important;
   }
   .testimonial-nav-arrow {
     position: static !important;
     justify-content: center;
-    display: flex;
-    gap: 12px;
-    margin-top: 18px;
+    display: flex !important;
+    gap: 14px;
+    margin-top: 22px !important;
+    padding-top: 0 !important;
+    background: transparent !important;
+  }
+  .testimonial-nav-1 .testimonial1-button-prev,
+  .testimonial-nav-1 .testimonial1-button-next {
+    position: static !important;
+    transform: none !important;
+    margin: 0 !important;
+    display: inline-flex !important;
+    align-items: center;
+    justify-content: center;
+    width: 44px !important;
+    height: 44px !important;
+    border-radius: 50%;
+    border: 1px solid #d9d6ec;
+    background: #ffffff;
+    color: #040021;
+  }
+  .testimonial-nav-1 .testimonial1-button-prev:hover,
+  .testimonial-nav-1 .testimonial1-button-next:hover {
+    background: #6639ff;
+    border-color: #6639ff;
+    color: #ffffff;
   }
   .testimonial-quote {
     display: none !important;
@@ -944,7 +973,8 @@ body {
     padding: 132px 0 80px !important;
   }
   .page-title-heading h1 {
-    font-size: clamp(26px, 7vw, 36px) !important;
+    font-size: clamp(23px, 6.4vw, 36px) !important;
+    padding: 0 8px;
   }
   .portfolio-search-form {
     display: flex;

@@ -44,7 +44,7 @@ const services = [
   {
     href: "/services/whatsapp-automation",
     label: "WhatsApp automation",
-    icon: "flaticon-support",
+    icon: "flaticon-consultation",
     desc: "Quick replies, lead capture and follow-up on the number your customers already use.",
   },
   {

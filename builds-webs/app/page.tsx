@@ -419,7 +419,7 @@ export default async function HomePage() {
                         </li>
                         <li className="single-counter">
                           <div className="single-counter-icon">
-                            <i className="flaticon-support" />
+                            <i className="flaticon-consultation" />
                           </div>
                           <div className="single-counter-text">
                             <h3>24 Hrs</h3>
